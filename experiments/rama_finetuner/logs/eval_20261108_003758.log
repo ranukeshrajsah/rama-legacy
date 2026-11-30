@@ -1,0 +1,6 @@
+Comparing 3 held-out questions on mps.
+W1108 00:38:01.819000 62529 .venv/lib/python3.15/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/236 [00:01<07:49,  2.00s/it]
+Loading weights: 100%|██████████| 236/236 [00:02<00:00, 117.96it/s]

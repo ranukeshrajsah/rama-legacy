@@ -1,0 +1,66 @@
+[stdout] Comparing 3 held-out examples on mps.
+[stderr] W1108 09:03:23.000000 87587 .venv/lib/python3.15/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stderr] 
+[stderr] Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+[stderr] Loading weights: 100%|██████████| 236/236 [00:00<00:00, 10113.47it/s]
+[stderr] Traceback (most recent call last):
+[stderr]   File "<frozen runpy>", line 201, in _run_module_as_main
+[stderr]   File "<frozen runpy>", line 87, in _run_code
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_finetuner/evaluate_compare.py", line 199, in <module>
+[stderr]     raise SystemExit(main())
+[stderr]                      ~~~~^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_finetuner/evaluate_compare.py", line 146, in main
+[stderr]     base_outputs = _generate(model_path, None, cases, args.device, args.max_new_tokens, "base")
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_finetuner/evaluate_compare.py", line 47, in _generate
+[stderr]     answer = generator.generate(
+[stderr]         case["messages"],
+[stderr]         max_new_tokens=max_new_tokens,
+[stderr]         do_sample=False,
+[stderr]     )
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_slm/model/gemma3.py", line 217, in generate
+[stderr]     return self._generate_locked(messages, max_new_tokens, do_sample, temperature,
+[stderr]            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]                                   top_k, top_p, repetition_penalty)
+[stderr]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_slm/model/gemma3.py", line 234, in _generate_locked
+[stderr]     messages, prompt_tokens, context_limit, trimmed_history_messages = self._fit_messages_to_context(
+[stderr]                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[stderr]         messages, requested_new_tokens,
+[stderr]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]     )
+[stderr]     ^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_slm/model/gemma3.py", line 183, in _fit_messages_to_context
+[stderr]     prompt_tokens = self.count_message_tokens(candidate)
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_slm/model/gemma3.py", line 95, in count_message_tokens
+[stderr]     encoded = preprocessor.apply_chat_template(
+[stderr]         messages, tokenize=True, add_generation_prompt=True,
+[stderr]         return_dict=True, return_tensors="pt",
+[stderr]     )
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/tokenization_utils_base.py", line 3163, in apply_chat_template
+[stderr]     rendered_chat, generation_indices = render_jinja_template(
+[stderr]                                         ~~~~~~~~~~~~~~~~~~~~~^
+[stderr]         conversations=conversations,
+[stderr]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]     ...<6 lines>...
+[stderr]         **template_kwargs,
+[stderr]         ^^^^^^^^^^^^^^^^^^
+[stderr]     )
+[stderr]     ^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/utils/chat_template_utils.py", line 712, in render_jinja_template
+[stderr]     rendered_chat = compiled_template.render(
+[stderr]         messages=chat,
+[stderr]     ...<3 lines>...
+[stderr]         **kwargs,
+[stderr]     )
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/jinja2/environment.py", line 1295, in render
+[stderr]     self.environment.handle_exception()
+[stderr]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/jinja2/environment.py", line 942, in handle_exception
+[stderr]     raise rewrite_traceback_stack(source=source)
+[stderr]   File "<template>", line 19, in top-level template code
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/jinja2/sandbox.py", line 401, in call
+[stderr]     return __context.call(__obj, *args, **kwargs)
+[stderr]            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/utils/chat_template_utils.py", line 588, in raise_exception
+[stderr]     raise jinja2.exceptions.TemplateError(message)
+[stderr] jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...

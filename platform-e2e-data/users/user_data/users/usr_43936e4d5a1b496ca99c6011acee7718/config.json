@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "user_id": "usr_43936e4d5a1b496ca99c6011acee7718",
+    "first_name": "E2E",
+    "last_name": "Project Member",
+    "username": "e2e-project-member",
+    "email": "e2e-project-member@test.local",
+    "phone": null,
+    "created_at": "2026-11-28T03:27:04Z",
+    "account_status": "active"
+  },
+  "auth": {
+    "password_hash": "scrypt$32768$8$1$anTTozjBOQ8qBUlttUeAMA==$rKxU7KJIVGjSE-SWKZOe1ec9wjZrbIyGBnFb2Ga_xXhB3e7KGiDM56VZAhpj_DFpo9_IBvtVxcs3A6SIiGjHDQ==",
+    "password_updated_at": "2026-11-28T03:27:04Z",
+    "failed_login_attempts": 0
+  },
+  "preferences": {
+    "language": "en",
+    "theme": "dark",
+    "timezone": "UTC",
+    "streaming_enabled": true,
+    "memory_enabled": false
+  }
+}

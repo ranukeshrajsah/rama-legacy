@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "user_id": "usr_5e6d6bc8feaa40beb217c501fa5da09f",
+    "first_name": "E2E",
+    "last_name": "Mission",
+    "username": "e2e-mission-member",
+    "email": "e2e-mission-member@test.local",
+    "phone": null,
+    "created_at": "2026-11-28T03:26:56Z",
+    "account_status": "active"
+  },
+  "auth": {
+    "password_hash": "scrypt$32768$8$1$etpzFHsOGv4JqhOiYlBEjg==$ke7WGzzHCMTO6ELSL03IedxPmdVtDnwj_ezp2K_gf5YwyGI5u2WHQxsXDauPZZMlFX5lGXkdrrfWtFtnsR72CQ==",
+    "password_updated_at": "2026-11-28T03:26:56Z",
+    "failed_login_attempts": 0
+  },
+  "preferences": {
+    "language": "en",
+    "theme": "dark",
+    "timezone": "UTC",
+    "streaming_enabled": true,
+    "memory_enabled": false
+  }
+}

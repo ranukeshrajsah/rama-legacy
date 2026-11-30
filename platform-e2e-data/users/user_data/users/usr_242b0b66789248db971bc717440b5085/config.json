@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "user_id": "usr_242b0b66789248db971bc717440b5085",
+    "first_name": "E2E",
+    "last_name": "Two",
+    "username": "e2e-user2",
+    "email": "e2e2@test.local",
+    "phone": null,
+    "created_at": "2026-11-28T03:26:06Z",
+    "account_status": "active"
+  },
+  "auth": {
+    "password_hash": "scrypt$32768$8$1$kYhHOIrqAWxTuaf8825dlA==$9oX6rFqR36nb-zONmjDbxoYfv8Hx2PvCHg0nVDpu5-SdBDBZO-bgn-iOBGPCCnv0EUElZZqG4Vii7RZp7hKe-g==",
+    "password_updated_at": "2026-11-28T03:26:06Z",
+    "failed_login_attempts": 0
+  },
+  "preferences": {
+    "language": "en",
+    "theme": "dark",
+    "timezone": "UTC",
+    "streaming_enabled": true,
+    "memory_enabled": false
+  }
+}

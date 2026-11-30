@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta name="description" content="Rama i01 local philosophy chat, powered by a locally loaded Transformers model.">
+  <title>Rama i01 · Philosophy, in conversation</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversation sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">R</div>
+        <div class="brand-copy"><strong>rama</strong><span>THINK CLEARLY</span></div>
+        <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Close conversations">×</button>
+      </div>
+
+      <button class="new-chat-button" id="newChat"><span class="plus-mark">＋</span><span>New conversation</span><kbd>⌘ K</kbd></button>
+      <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchChats" type="search" placeholder="Find a conversation" autocomplete="off"><kbd>⌘ F</kbd></label>
+
+      <div class="section-label"><span>YOUR SPACE</span><span class="local-indicator"><i></i> LOCAL</span></div>
+      <nav class="chat-list" id="chatList" aria-label="Saved conversations"></nav>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="storage-icon">◈</span><span><strong>Private by design</strong><small>Chats stay in this browser</small></span></div>
+        <button class="sidebar-action" id="exportAll"><span>↥</span> Export conversations</button>
+        <div class="sidebar-version"><span>RAMA i01</span><span>LOCAL TRANSFORMER</span></div>
+      </div>
+    </aside>
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close conversations"></button>
+
+    <section class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="Open conversations">☰</button>
+          <div class="conversation-heading"><span class="breadcrumb">RAMA <b>/</b> CONVERSATION</span><strong id="activeTitle">A space to think</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button class="model-pill" id="modelPill" type="button" title="Configure local model" aria-haspopup="dialog"><i class="pulse-dot"></i><span id="modelLabel">Checking model…</span><span class="pill-caret">⌄</span></button>
+          <div class="sentiment-meter" id="sentimentWidget" role="status" aria-live="polite" title="Sentiment of your latest question and Rama answer">
+            <span class="meter-caption">TONE</span><span id="sentimentBar" class="meter-track"><i></i></span><span id="sentimentLabel">Ready</span>
+          </div>
+          <button class="icon-button" id="themeToggle" aria-label="Switch color theme" title="Switch color theme"><span id="themeGlyph">☼</span></button>
+          <button class="icon-button export-current" id="exportCurrent" aria-label="Save this conversation" title="Save conversation">↥</button>
+        </div>
+      </header>
+
+      <main class="conversation-scroll" id="conversationScroll">
+        <section class="welcome" id="welcome">
+          <div class="welcome-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">R</div><span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span></div>
+          <div class="welcome-eyebrow"><span></span> A THOUGHTFUL LOCAL COMPANION <span></span></div>
+          <h1>A little more room<br>for <em>big questions.</em></h1>
+          <p>Start anywhere. Rama searches its local knowledge records first, then synthesizes one clear answer with cited support when relevant.</p>
+          <div class="prompt-grid" aria-label="Suggested questions">
+            <button class="prompt-card" data-prompt="What makes a life meaningful?"><span class="prompt-icon gold">✧</span><span><strong>Meaning &amp; purpose</strong><small>What makes a life meaningful?</small></span><b>↗</b></button>
+            <button class="prompt-card" data-prompt="Can we really choose freely?"><span class="prompt-icon blue">⌁</span><span><strong>Freedom &amp; choice</strong><small>Can we really choose freely?</small></span><b>↗</b></button>
+            <button class="prompt-card" data-prompt="What do we mean when we call something true?"><span class="prompt-icon lilac">◉</span><span><strong>Knowledge &amp; truth</strong><small>What do we mean by “true”?</small></span><b>↗</b></button>
+            <button class="prompt-card" data-prompt="How should we treat one another?"><span class="prompt-icon rose">♡</span><span><strong>Ethics &amp; care</strong><small>How should we treat one another?</small></span><b>↗</b></button>
+          </div>
+          <div class="welcome-foot"><span class="tiny-spark">✳</span> Your words stay on this device. No account, no cloud sync.</div>
+        </section>
+        <section id="messages" class="messages" aria-live="polite" aria-label="Conversation messages"></section>
+      </main>
+
+      <footer class="composer-area">
+        <div class="composer-shell">
+          <form class="composer" id="composerForm">
+            <textarea id="messageInput" rows="1" placeholder="Ask Rama anything…" aria-label="Your message"></textarea>
+            <div class="composer-controls"><label class="composer-hint" for="responseProfile"><span class="sparkle">✦</span> Answer depth <select id="responseProfile" aria-label="Answer depth"><option value="automatic">Automatic</option><option value="concise">Concise</option><option value="standard">Standard</option><option value="deep">Deep</option><option value="comprehensive">Comprehensive</option></select></label><button class="send-button" id="sendButton" type="submit" aria-label="Send message"><span>↑</span></button></div>
+          </form>
+        </div>
+        <div class="composer-foot"><span>Enter to send <b>·</b> Shift + Enter for a new line</span><span>One answer <i>·</i> relevant Rama sources when available</span></div>
+      </footer>
+    </section>
+  </div>
+
+  <dialog class="feedback-dialog" id="feedbackDialog">
+    <form id="feedbackForm" method="dialog">
+      <div class="dialog-top"><div class="dialog-icon">✦</div><button class="icon-button" id="closeFeedback" type="button" aria-label="Close feedback">×</button></div>
+      <div class="dialog-eyebrow">HELP RAMA IMPROVE</div>
+      <h2>Leave a thoughtful correction</h2>
+      <p class="dialog-description">Your corrected Q&amp;A is saved locally as a Schema 0 knowledge record and may guide a fresh Rama answer for the same question.</p>
+      <label class="field-label" for="feedbackAnswer">Your improved answer</label>
+      <textarea class="feedback-answer" id="feedbackAnswer" required></textarea>
+      <label class="field-label" for="feedbackTopic">Topic<input id="feedbackTopic" maxlength="200" placeholder="e.g. metaphysics"></label>
+      <div class="dialog-footer"><span id="feedbackStatus">Saved corrections are matched to the same question.</span><button class="gold-button" id="saveFeedback" type="submit">Save correction <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="feedback-dialog model-dialog" id="modelDialog">
+    <form id="modelForm">
+      <div class="dialog-top"><div class="dialog-icon">◈</div><button class="icon-button" id="closeModel" type="button" aria-label="Close model settings">×</button></div>
+      <div class="dialog-eyebrow">LOCAL INFERENCE</div>
+      <h2>Choose a model</h2>
+      <p class="dialog-description">Models load on this device. Enter a local Transformers folder or a Hugging Face model ID.</p>
+      <label class="field-label" for="modelPath">Base model
+        <span class="path-input-row"><input id="modelPath" name="model" type="text" autocomplete="off" spellcheck="false" placeholder="/path/to/model or organization/model" required><button class="browse-button" id="browseModel" type="button">Browse</button></span>
+      </label>
+      <label class="field-label" for="modelMode">Inference configuration
+        <select id="modelMode" name="mode"><option value="base">Base model</option><option value="adapter">Base model + adapter</option></select>
+      </label>
+      <label class="field-label hidden" id="adapterField" for="adapterPath">PEFT adapter directory
+        <span class="path-input-row"><input id="adapterPath" name="adapter" type="text" autocomplete="off" spellcheck="false" placeholder="/path/to/adapter"><button class="browse-button" id="browseAdapter" type="button">Browse</button></span>
+      </label>
+      <div class="model-options">
+        <label class="field-label" for="device">Device
+          <select id="device" name="device"><option value="auto">Auto</option><option value="mps">Apple MPS</option><option value="cuda">CUDA</option><option value="cpu">CPU</option></select>
+        </label>
+        <label class="field-label" for="precision">Precision
+          <select id="precision" name="precision"><option value="auto">Auto</option><option value="fp16">FP16</option><option value="bf16">BF16</option><option value="fp32">FP32</option></select>
+        </label>
+      </div>
+      <div class="dialog-footer model-footer"><span id="modelStatus" role="status" aria-live="polite">No model loaded.</span>
+        <div><button class="quiet-button" id="unloadModel" type="button" disabled>Unload</button><button class="gold-button" id="loadModel" type="submit">Load model <span>→</span></button></div>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="feedback-dialog directory-dialog" id="directoryDialog">
+    <form id="directoryForm">
+      <div class="dialog-top"><h2>Browse local folders</h2><button class="icon-button" id="closeDirectory" type="button" aria-label="Close folder browser">×</button></div>
+      <div class="path-input-row directory-path-row"><input id="directoryPath" type="text" autocomplete="off" spellcheck="false" aria-label="Folder path"><button class="browse-button" id="openDirectory" type="button">Open</button></div>
+      <div id="directoryStatus" class="directory-status" role="status" aria-live="polite"></div>
+      <div id="directoryList" class="directory-list"></div>
+      <div class="dialog-footer"><span>Select a model or adapter folder.</span><button class="gold-button" id="selectDirectory" type="button">Use this folder <span>→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/response-renderer.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "paths": {
+    "users_store": "/Users/northiamran/Desktop/code/rama_main_2026_002/rama-platform/e2e-data/users",
+    "feedback_store": "/Users/northiamran/Desktop/code/rama_main_2026_002/rama-platform/e2e-data/feedback.tsv",
+    "knowledge_store": "/Users/northiamran/Desktop/code/rama_main_2026_002/rama-platform/e2e-data/corpus"
+  },
+  "server": {
+    "allowed_hosts": [
+      "127.0.0.1",
+      "localhost",
+      "testserver"
+    ],
+    "port": 8899,
+    "data_root": "/Users/northiamran/Desktop/code/rama_main_2026_002/rama-platform/e2e-data",
+    "login_rate_per_minute": 100000,
+    "api_rate_per_minute": 100000
+  },
+  "sydney": {
+    "sydney_jobs_v1": true,
+    "sydney_projects_v1": true,
+    "sydney_orgs_v1": true
+  },
+  "model": {
+    "backend": "echo",
+    "embedding_model": "echo-hash-64"
+  },
+  "v5": {
+    "source_intake_v1": true,
+    "intake_capture_v1": true,
+    "intake_import_v1": true,
+    "intake_index_v1": true,
+    "knowledge_index_v1": true,
+    "resource_contracts_v1": true,
+    "research_missions_v1": true,
+    "task_runtime_v2_v1": true,
+    "agent_runtime_v1": true,
+    "content_documents_v1": true,
+    "claim_evidence_v1": true,
+    "citations_v1": true
+  }
+}

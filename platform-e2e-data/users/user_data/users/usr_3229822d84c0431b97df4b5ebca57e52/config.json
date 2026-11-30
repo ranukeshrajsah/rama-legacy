@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "user_id": "usr_3229822d84c0431b97df4b5ebca57e52",
+    "first_name": "E2E",
+    "last_name": "Doc",
+    "username": "e2e-doc-bob",
+    "email": "e2e-doc-bob@test.local",
+    "phone": null,
+    "created_at": "2026-11-28T03:26:24Z",
+    "account_status": "active"
+  },
+  "auth": {
+    "password_hash": "scrypt$32768$8$1$HL8VlxZ8T1owoi08WYYb2g==$XMZs4raLbSQWfBA0TKq0Rh8RnLigurfT1_l3MADPSriTwhBfiQHUi73jIMJ1TxNjNqY2D8mWuEXd53jTJd6FDw==",
+    "password_updated_at": "2026-11-28T03:26:24Z",
+    "failed_login_attempts": 0
+  },
+  "preferences": {
+    "language": "en",
+    "theme": "dark",
+    "timezone": "UTC",
+    "streaming_enabled": true,
+    "memory_enabled": false
+  }
+}

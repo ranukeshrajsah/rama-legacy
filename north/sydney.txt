@@ -1,0 +1,264 @@
+# Sydney — API surface notes (branch cathey_500, HEAD `e8403f5` = tag `v3.0.0-rc1`)
+
+Canonical ops doc: `rama-platform/SYDNEY.md`. This file is the quick
+endpoint/flag/job reference for the Sydney overlay
+(`rama-platform/backend/rama_server/sydney/`).
+
+## Feature flags (`config.json` → `"sydney"` block)
+
+Defaults live in `sydney/integration.py` `DEFAULT_FLAGS` — only
+`sydney_health_v1` + `sydney_metrics_v1` default ON. Repo `config.json`
+(and `main_configs/admin/config.json`) enable everything except
+`sydney_rerank_v1`, `sydney_live_retrieval_v1` (both absent → OFF) and
+`sydney_connector_sync_v1` (not in `DEFAULT_FLAGS` at all — see Jobs).
+
+| Flag | Default | Gates |
+|---|---|---|
+| sydney_rag_v1 | off | `POST /api/sydney/retrieve` (shadow mode) |
+| sydney_rerank_v1 | off | quality rerank + 1-hop entity expansion inside shadow retrieve (lexical+metadata only, no model) |
+| sydney_live_retrieval_v1 | off | live (non-shadow) retrieval cutover — held OFF, eval showed pipeline ahead (hit@8 0.967 vs 0.933) |
+| sydney_jobs_v1 | off | `/api/sydney/jobs*` + durable ingest/parse/index/summarize/connector-sync |
+| sydney_health_v1 | ON | `GET /api/sydney/health` |
+| sydney_metrics_v1 | ON | `GET /api/sydney/metrics` |
+| sydney_rate_limit_v1 | off | rate limiting |
+| sydney_eval_v1 | off | eval endpoints (`/api/eval/*` admin) |
+| sydney_projects_v1 | off | projects CRUD, chats, **activity feed**, canvas mount, `?scope=` filter |
+| sydney_documents_v1 | off | document upload/index/status/summarize/treaty |
+| sydney_summaries_v1 | off | document + library summaries; also gates intel `compare` (LLM) |
+| sydney_treaty_analysis_v1 | off | treaty analysis |
+| sydney_read_aloud_v1 | off | `/speech/read-aloud` |
+| sydney_dictation_v1 | off | dictation endpoints |
+| sydney_export_v1 | off | chat/project export + `/workspace/exports*` |
+| sydney_project_refs_v1 | off | project↔collection refs, chat `project_id` |
+| sydney_project_instructions_v1 | off | per-project instructions (workspace ask) |
+| sydney_conflict_pins_v1 | off | conflict-pin GET/PUT |
+| sydney_doc_freshness_v1 | off | document freshness metadata |
+| sydney_canvas_v1 | off | per-project canvas + item comments |
+| sydney_intel_v1 | off | intel endpoints (compare/timeline/contradictions/findings) — RESOLVED, in `DEFAULT_FLAGS` |
+| sydney_orgs_v1 | off | `/api/sydney/orgs*` + org-shared projects (visibility/org_id, access matrix, `?scope=`) |
+| sydney_notifications_v1 | off | `/api/sydney/notifications*` + emit hooks + UI bell |
+| sydney_connector_sync_v1 | — | **NOT in `DEFAULT_FLAGS`** — extra raw-settings gate for `sydney.connector_sync` job; read straight from `settings.section("sydney")` |
+
+## Endpoints (prefix `/api/sydney/workspace` unless noted)
+
+Auth: `require_user` unless stated; foreign resources → 404; CSRF on mutations.
+
+### Core overlay
+- `GET  /api/sydney/health` — db, daemon, knowledge, embeddings, job queue
+- `GET  /api/sydney/metrics` — request/retrieval/job counters
+- `POST /api/sydney/retrieve` — hybrid retrieval, flag `sydney_rag_v1`;
+  `sydney_rerank_v1` adds quality pass (wider candidate pool → entity
+  expansion hop-2 → `QualityReranker`)
+- `POST /api/sydney/citations/validate` — validate vs supplied IDs only
+- `GET  /api/sydney/config` — `{version:"sydney-1", flags{}}` (unauthenticated)
+
+### Jobs (admin, `sydney_jobs_v1`)
+- `GET  /api/sydney/jobs` — runtime status + last 20 jobs
+- `POST /api/sydney/jobs` — enqueue `{kind, payload, idempotency_key?, max_attempts?}`
+- `POST /api/sydney/jobs/{job_id}/cancel` — queued → cancelled; running → cooperative `cancel_requested` (handlers observe via `JobContext.raise_if_cancelled`/`is_cancelled` between work units)
+
+### Projects / chats / documents
+- `/projects[...]` CRUD (`?scope=mine|org|all` when `sydney_orgs_v1`),
+  `/projects/{id}/chats`, `/chats/{id}/project`,
+  `/projects/{id}/collections` (refs), `/projects/{id}/conflict-pin`,
+  `/projects/{id}/instructions`, document upload/index/batch-index/
+  batch-summarize/status, `/library/documents/{id}/summarize|treaty-analysis`,
+  `/chats/{id}/export`, `/projects/{id}/export`, `/speech/*`.
+
+### NEW — orgs (`/api/sydney/orgs*`, flag `sydney_orgs_v1`, all `require_user`)
+Mounted at `/api/sydney` (not `/workspace`). Backed by
+`sydney/orgs/service.py` → `data_root/sydney_orgs.sqlite3`
+(`sydney_orgs` + `sydney_org_members`, roles owner/admin/member).
+
+- `POST /api/sydney/orgs` — create (creator becomes owner)
+- `GET  /api/sydney/orgs` — orgs the caller belongs to (`my_role`)
+- `GET  /api/sydney/orgs/{org_id}` — detail + members (404 non-member)
+- `PATCH /api/sydney/orgs/{org_id}` — rename (owner/admin)
+- `DELETE /api/sydney/orgs/{org_id}` — delete (owner only)
+- `GET  /api/sydney/orgs/{org_id}/projects` — org-visible projects
+- `POST /api/sydney/orgs/{org_id}/members` `{user_id, role}` — add
+  (owner/admin; only owner grants `owner`)
+- `DELETE /api/sydney/orgs/{org_id}/members/{user_id}` — remove
+  (owner/admin; no self-removal, no owner removal — v1, no transfer/leave)
+
+**Org-shared project access matrix** (`sydney_projects.visibility` +
+`org_id` columns; `_project_access` in `workspace/routers/workspace.py`,
+`project_access`/`list_org_projects` in `projects_service.py`):
+
+| Caller | private project | org project, org owner/admin | org project, org member | non-member / other org |
+|---|---|---|---|---|
+| read | owner only | read | read | 404 |
+| write | owner only | write | **403 read-only** | 404 |
+
+- `POST /projects` accepts `org_id`/`visibility` (requires
+  `sydney_orgs_v1`); `visibility='org'` without membership → 400.
+- `GET /projects?scope=org|all` lists org-visible projects across the
+  caller's orgs (non-`mine` scopes 404 when flag off).
+- Shared-access service calls run under the **owner's** `scope_user_id`
+  so child rows (docs/chats/canvas) stay in one consistent scope.
+- Canvas + intel routers reuse the same `_project_access` matrix
+  (org-aware since `e8403f5`).
+
+### NEW — notifications (`/api/sydney/notifications*`, flag `sydney_notifications_v1`)
+
+Backed by `sydney/notifications/service.py` →
+`data_root/sydney_notifications.sqlite3` (`sydney_notifications` table;
+strict per-`user_id` scoping, RLock). In-app only — no email/push.
+
+- `GET  /api/sydney/notifications?unread_only=&limit=` → `{notifications, unread_count}` (limit ≤200, default 50)
+- `POST /api/sydney/notifications/read-all` → `{marked, unread_count}`
+- `POST /api/sydney/notifications/{id}/read` → notification dict (404 foreign)
+
+Emit helpers (`emit_notification`, best-effort, never raises; no-op when
+flag off): `sydney/platform_hardening/sydney_workers.py` notifies the
+job's `user_id` on job **completed/failed** (`kind="job"`);
+`notify_canvas_comment` (`kind="canvas.comment"`) fires from
+`POST .../canvas/items/{item_id}/comments` — owner only, and only when
+the commenter is a different user. Frontend: `NotificationBell` in the
+shell, polls every 30 s, hidden when flag off / endpoint 404s.
+
+### NEW — intel (`/api/sydney/workspace/projects/{id}/*`, flag `sydney_intel_v1`)
+
+`sydney/workspace/intel/` — `IntelService` + router. All `require_user`,
+org-aware `_project_access` (read scope; `compare` also needs
+`sydney_summaries_v1` for the LLM path). Heuristic v1 — review aids, not
+proof:
+
+- `POST /projects/{id}/compare` `{document_ids?, aspect?}` — LLM structured comparison (≤6 docs)
+- `POST /projects/{id}/timeline` `{document_ids?, query?}` — regex date extraction (≤10 docs)
+- `POST /projects/{id}/contradictions` `{document_ids?}` — lexical-overlap + negation/polarity candidate pairs (≤8 docs)
+- `GET  /projects/{id}/findings` — canvas claims + evidence links + staleness + contradiction pairs
+
+### Project activity (sprint B)
+- `GET /projects/{project_id}/activity?limit=` — flag `sydney_projects_v1`,
+  `require_user`. Derived feed: sydney workspace tables (project create/
+  update, document upload/status, chat links, summaries, canvas updates)
+  merged best-effort with platform `query_activity` rows matching the
+  project id. Sorted desc, cap 500.
+
+### Research canvas (flag `sydney_canvas_v1`)
+- `GET  /projects/{project_id}/canvas` — canvas doc (items JSON)
+- `PUT  /projects/{project_id}/canvas` — replace items (≤500, validated)
+- `POST /projects/{project_id}/canvas/claims/{claim_id}/evidence` — link
+  `{document_id?, chunk_id?, note?}` to a claim item
+- `POST /projects/{project_id}/canvas/items/{item_id}/comments` — add comment
+  (emits `canvas.comment` notification to owner)
+- `DELETE /projects/{project_id}/canvas/items/{item_id}/comments/{comment_id}`
+- Item types: `question|claim|evidence|note|task|deliverable`.
+  Persisted in `sydney_project_canvas` (one row per project, JSON blob).
+  Frontend: `/canvas` + `/projects/:id/canvas` (Research Canvas page).
+
+### Knowledge connectors (`/api/v3/knowledge/connectors`)
+Backed by `rama_server/knowledge/connectors.py` → `data_root/connectors.json`.
+
+- `GET    /api/v3/knowledge/connectors` — list + `types` catalog (`require_verified`); public view exposes sync counts only (`last_sync`, `sync_state` counts — never the fingerprint map)
+- `POST   /api/v3/knowledge/connectors` — create (`require_admin`)
+- `GET    /api/v3/knowledge/connectors/{id}` — get (`require_verified`)
+- `PATCH  /api/v3/knowledge/connectors/{id}` — update (`require_admin`); `config.collection_id` required before sync
+- `DELETE /api/v3/knowledge/connectors/{id}` — delete (`require_admin`)
+- `POST   /api/v3/knowledge/connectors/{id}/test` — probe (`require_verified`)
+
+Catalog v1: `local_folder`, `http_url` (both syncable), `webhook_out`
+(registered, disabled placeholder — sync rejects it).
+
+**Connector sync** — job kind `sydney.connector_sync {connector_id}`,
+enqueued via `POST /api/sydney/jobs` (admin). Double gate:
+`sydney_jobs_v1` runtime + `sydney_connector_sync_v1` raw settings flag
+(absent from `DEFAULT_FLAGS`; set `"sydney_connector_sync_v1": true` in
+the `sydney` config block). Requires connector `enabled`, a
+`config.collection_id` that exists, and type `local_folder`/`http_url`.
+Per-source fingerprints in `sync_state.files` (local: `{mtime_ns,size}`;
+http: `{sha256,size}`); unchanged → skip, changed → enqueue one
+`sydney.parse_document` (target `knowledge`) per file under a stable
+`conn_<id>_<hash>` document_id (rerun replaces, never duplicates).
+Deferred/failed files are NOT fingerprinted → retried next run. Caps per
+run: 50 files / 200 MB enqueued, 20 MB per http fetch. Cooperative-cancel
+safe; run summary recorded via `store.record_sync` (fingerprint map
+replaced atomically — removed sources drop fingerprints but their
+ingested documents are NOT deleted).
+
+## Job kinds (durable queue `data/sydney_jobs.sqlite3`)
+
+Registered in `jobs_runtime.make_handlers`:
+`sydney.reindex_collection`, `sydney.embed_collection`,
+`sydney.ingest_document` (legacy stub path), `sydney.export_user_data`,
+`sydney.index_document`, `sydney.summarize_document`,
+`sydney.parse_document` (RESOLVED — `target: "knowledge"` runs full
+ingest, `target: "sydney"` runs parse→parsed.json), `sydney.connector_sync`.
+
+- Collection upload (`POST /api/knowledge/collections/{id}/documents` AND
+  the `/api/v3` twin) enqueues `sydney.parse_document` (target knowledge)
+  when `sydney_jobs_v1` is on; inline `asyncio` fallback otherwise.
+  Response carries `job_id`/`ingest_status`; `GET .../documents/{id}`
+  surfaces `job` + `ingestion` status (looks up both
+  `sydney.parse_document:` and legacy `sydney.ingest_document:` keys).
+- Sydney workspace document upload enqueues `sydney.parse_document`
+  (target sydney) → response `status:"queued"`, `parse_status:"queued"`,
+  `job_id`; inline `parse_upload` fallback.
+- `index`, `batch-index`, `batch-summarize` enqueue
+  `sydney.index_document` / `sydney.summarize_document`; inline fallback.
+
+## Export artifact lifecycle
+
+`sydney/workspace/export/artifacts.py` + `sydney_export_artifacts` table:
+- Every export registered with `expires_at` (default TTL 7 days).
+- `GET /workspace/exports` → `list_artifacts` (flips expired→`expired`).
+- `GET /workspace/exports/{name}` → ownership+expiry check → 404 missing/
+  foreign, **410 expired**, else FileResponse.
+- `cleanup_expired()` deletes row+file; `_audit()` writes audit entries.
+  (No scheduled caller wired yet — call manually or via admin tooling.)
+- Response contract: `{name,url,format,bytes[,path]}` — `path` kept for compat.
+
+## Observability
+
+`rama_server/observability.py` (stdlib only, no OTel):
+- `RequestMetricsMiddleware` — pure-ASGI request metrics (wired in `app.py`).
+- Structured JSON logs on `rama.observability` logger; sensitive field names
+  redacted.
+- Token ledger: pipeline `done` events forward estimated token usage via
+  `observability.record_tokens(...)` (`app.py:90-98`).
+- `snapshot()` — read-only in-memory snapshot. **RESOLVED**: exposed at
+  `GET /api/admin/monitor/observability` (`admin_session`,
+  `routers/monitor.py:60`); `/api/admin/monitor/snapshot` also embeds
+  token totals.
+
+Existing bespoke telemetry unchanged: `ActivityMiddleware` →
+`platform.sqlite3`, `/api/logs/*` (now `require_user`, SSE `?duration` bound),
+`/api/admin/monitor/*`, chat-stream `telemetry` payload.
+
+## Ops scripts
+
+- `scripts/backup_restore.py` — stdlib CLI: `backup --dest DIR`,
+  `verify --from DIR`, `restore --from DIR --target REPO [--force]
+  [--file-copy]`; sqlite online-safe backup API, manifest.json with
+  SHA-256 per file. Runbook: `docs/runbooks/backup_restore.md`.
+- `scripts/perf_smoke.py` — perf smoke harness. Runbook:
+  `docs/runbooks/perf_smoke.md`.
+
+## RESOLVED since last update (was IN-FLIGHT)
+
+- `sydney.parse_document` job kind — handler + enqueue wired
+  (workspace uploads target=sydney; collection uploads + connector sync
+  target=knowledge; both `/api/knowledge` and `/api/v3` twins).
+- Intel endpoints — `sydney_intel_v1` in `DEFAULT_FLAGS`; compare/
+  timeline/contradictions/findings live.
+- Observability HTTP endpoint — `GET /api/admin/monitor/observability`.
+- Eval dashboard — `routers/eval.py` (`/api/eval/metrics|runs|
+  runs/{id}|retrieval|answers`, admin) + webapp_1 `Eval.tsx`.
+- `sydney_backup.py` library + `scripts/backup_restore.py` CLI + runbook.
+- Orgs / multi-tenancy — `sydney_orgs_v1`, `sydney/orgs/` service+router,
+  org-shared projects, `Orgs.tsx` page (`/orgs`, flag-gated nav).
+- Connector sync — `sydney.connector_sync` job (see above).
+- Canvas comments + org-aware canvas/intel access (`e8403f5`).
+
+## Still OPEN / limitations
+
+- `cleanup_expired()` for export artifacts has no scheduled caller.
+- Orgs v1: no ownership transfer, no leave-org, self-removal blocked.
+- Notifications v1: in-app store only; emit sites = job lifecycle +
+  canvas comments (no document/index/org events yet).
+- Connector sync: no deletion propagation, no scheduling (manual enqueue),
+  `webhook_out` unsupported, fingerprint map not exposed publicly.
+- `sydney_rerank_v1` is shadow-path only; `sydney_live_retrieval_v1` held OFF.
+- `sydney_job_handlers.py` holds older stub handlers — live registry is
+  `jobs_runtime.make_handlers`.

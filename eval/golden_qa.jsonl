@@ -1,0 +1,30 @@
+{"question":"What is photosynthesis and where does it occur?","expected_facts":["light energy","chlorophyll","chloroplasts","glucose"],"unanswerable":false}
+{"question":"How does the immune system distinguish self from non-self?","expected_facts":["antigen","antibody","tolerance"],"unanswerable":false}
+{"question":"Explain the difference between TCP and UDP.","expected_facts":["reliable","connection","datagram"],"unanswerable":false}
+{"question":"What year was the Treaty of Westphalia signed?","expected_facts":["1648"],"unanswerable":false}
+{"question":"How do mRNA vaccines work?","expected_facts":["ribosome","spike protein","lipid nanoparticle"],"unanswerable":false}
+{"question":"What is the capital of the country that won the 1998 FIFA World Cup?","expected_facts":["France","Paris"],"unanswerable":false}
+{"question":"Describe the water cycle.","expected_facts":["evaporation","condensation","precipitation"],"unanswerable":false}
+{"question":"What is quantum entanglement?","expected_facts":["superposition","correlation","measurement"],"unanswerable":false}
+{"question":"Who wrote the play Hamlet?","expected_facts":["Shakespeare"],"unanswerable":false}
+{"question":"What is the chemical symbol for gold?","expected_facts":["Au"],"unanswerable":false}
+{"question":"Explain supply and demand in one paragraph.","expected_facts":["price","equilibrium"],"unanswerable":false}
+{"question":"What is the speed of light in vacuum?","expected_facts":["299792458","3e8"],"unanswerable":false}
+{"question":"How does a blockchain achieve consensus?","expected_facts":["proof of work","proof of stake","distributed ledger"],"unanswerable":false}
+{"question":"What are the three laws of thermodynamics?","expected_facts":["energy","entropy","absolute zero"],"unanswerable":false}
+{"question":"Describe the French Revolution's causes.","expected_facts":["estate","debt","enlightenment"],"unanswerable":false}
+{"question":"What is CRISPR used for?","expected_facts":["gene editing","DNA","Cas9"],"unanswerable":false}
+{"question":"Explain inflation and its effects.","expected_facts":["purchasing power","money supply","prices"],"unanswerable":false}
+{"question":"What is machine learning bias?","expected_facts":["training data","discrimination","fairness"],"unanswerable":false}
+{"question":"How do neural networks learn?","expected_facts":["backpropagation","gradient descent","weights"],"unanswerable":false}
+{"question":"What is the difference between weather and climate?","expected_facts":["short term","long term","averages"],"unanswerable":false}
+{"question":"Explain compound interest.","expected_facts":["principal","interest","time"],"unanswerable":false}
+{"question":"What causes seasons on Earth?","expected_facts":["axial tilt","orbit","solstice"],"unanswerable":false}
+{"question":"Describe the structure of a neuron.","expected_facts":["dendrite","axon","synapse"],"unanswerable":false}
+{"question":"What is REST API design?","expected_facts":["HTTP","stateless","resources"],"unanswerable":false}
+{"question":"Explain the greenhouse effect.","expected_facts":["greenhouse gases","infrared","atmosphere"],"unanswerable":false}
+{"question":"Who developed the theory of relativity?","expected_facts":["Einstein"],"unanswerable":false}
+{"question":"What is the Krebs cycle?","expected_facts":["mitochondria","ATP","citric acid"],"unanswerable":false}
+{"question":"Describe the water cycle in a desert.","expected_facts":["evaporation","precipitation","runoff"],"unanswerable":false}
+{"question":"What is a hash collision?","expected_facts":["hash function","same output","cryptography"],"unanswerable":false}
+{"question":"Explain the concept of supply chain resilience.","expected_facts":["disruption","inventory","diversification"],"unanswerable":false}

@@ -1,0 +1,85 @@
+/* V5 WP-07 — structured renderer styles.
+   Scoped under .v5-answer so the flag-OFF path is untouched.
+   Reuses the app's CSS variables for theme consistency. */
+
+.v5-answer {
+  /* inherits .answer typography from the shell */
+}
+
+.v5-block { margin: 0 0 var(--space-2, 0.5rem); }
+.v5-block:last-child { margin-bottom: 0; }
+
+.v5-h { font-weight: 650; line-height: 1.3; }
+.v5-h1 { font-size: 1.25rem; margin-top: var(--space-3, 0.75rem); }
+.v5-h2 { font-size: 1.1rem; margin-top: var(--space-3, 0.75rem); }
+.v5-h3, .v5-h4 { font-size: 1rem; margin-top: var(--space-2, 0.5rem); }
+
+.v5-p { white-space: pre-wrap; }
+
+.v5-list { padding-left: 1.4rem; margin: 0 0 var(--space-2, 0.5rem); }
+.v5-list li { margin: 0.15rem 0; }
+
+.v5-code {
+  position: relative;
+  background: var(--surface-2, rgba(127, 127, 127, 0.12));
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25));
+  border-radius: 8px;
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  overflow-x: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+  white-space: pre;
+}
+.v5-code-lang {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.5rem;
+  font-size: 0.7em;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.v5-inline-code {
+  background: var(--surface-2, rgba(127, 127, 127, 0.15));
+  border-radius: 4px;
+  padding: 0 0.25em;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+}
+
+.v5-table-wrap { overflow-x: auto; }
+.v5-table {
+  border-collapse: collapse;
+  font-size: 0.9em;
+  min-width: 50%;
+}
+.v5-table th,
+.v5-table td {
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.3));
+  padding: 0.3rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.v5-table th { background: var(--surface-2, rgba(127, 127, 127, 0.1)); font-weight: 600; }
+
+/* Citation chips — superscript, matching the V4 .cite look-and-feel. */
+.v5-cite-wrap { line-height: 0; }
+.v5-cite {
+  appearance: none;
+  border: none;
+  background: var(--accent, #4f6ef7);
+  color: #fff;
+  border-radius: 999px;
+  min-width: 1.15em;
+  height: 1.15em;
+  padding: 0 0.3em;
+  font-size: 0.68em;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: super;
+  position: relative;
+  top: -0.4em;
+}
+.v5-cite:hover { filter: brightness(1.1); }
+.v5-cite:focus-visible { outline: 2px solid var(--accent, #4f6ef7); outline-offset: 1px; }
+.v5-cite-line { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; }

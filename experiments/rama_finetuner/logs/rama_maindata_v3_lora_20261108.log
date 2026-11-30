@@ -1,0 +1,80 @@
+[stdout] Rama i01 SFT V3: 992 training, 95 validation records
+[stdout] LOCAL EXPERIMENT: formal review is not required; explicit restrictions and unresolved privacy flags still block affected records.
+[stderr] W1108 07:04:25.925000 82103 .venv/lib/python3.15/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stdout] Loading the local Gemma 3 270M IT base in FP32 on mps…
+[stderr] 
+[stderr] Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+[stderr] Loading weights:   0%|          | 1/236 [00:01<04:44,  1.21s/it]
+[stderr] Loading weights: 100%|██████████| 236/236 [00:01<00:00, 194.00it/s]
+[stdout] trainable params: 1,898,496 || all params: 269,996,672 || trainable%: 0.7032
+[stderr] [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 2, 'pad_token_id': 0}.
+[stderr] 
+[stderr]   0%|          | 0/992 [00:00<?, ?it/s]
+[stdout] {'loss': '1.887', 'grad_norm': '32.22', 'learning_rate': '0.0001', 'epoch': '0.001008'}
+[stderr]   0%|          | 1/992 [00:05<1:36:44,  5.86s/it]
+[stderr]                                                  
+[stderr] 
+[stderr]   0%|          | 1/992 [00:05<1:36:44,  5.86s/it]
+[stderr]   0%|          | 2/992 [00:10<1:21:22,  4.93s/it]
+[stderr]   0%|          | 3/992 [00:12<1:00:31,  3.67s/it]
+[stderr]   0%|          | 4/992 [00:14<49:40,  3.02s/it]  
+[stderr]   1%|          | 5/992 [00:16<42:02,  2.56s/it]
+[stderr]   1%|          | 6/992 [00:17<35:52,  2.18s/it]
+[stderr]   1%|          | 7/992 [00:18<30:47,  1.88s/it]
+[stderr]   1%|          | 8/992 [00:19<27:21,  1.67s/it]
+[stderr]   1%|          | 9/992 [00:21<26:18,  1.61s/it]
+[stderr]   1%|          | 10/992 [00:23<28:27,  1.74s/it]
+[stderr]                                                 
+[stderr] 
+[stdout] {'loss': '3.496', 'grad_norm': '11.8', 'learning_rate': '9.909e-05', 'epoch': '0.01008'}
+[stderr]   1%|          | 10/992 [00:23<28:27,  1.74s/it]
+[stderr]   1%|          | 11/992 [00:25<27:59,  1.71s/it]
+[stderr]   1%|          | 12/992 [00:26<26:13,  1.61s/it]
+[stderr]   1%|▏         | 13/992 [00:27<24:53,  1.53s/it]
+[stderr]   1%|▏         | 14/992 [00:29<23:16,  1.43s/it]Traceback (most recent call last):
+[stderr]   File "/Users/northiamran/Desktop/rama_main/scripts/finetune_gemma3_rama.py", line 566, in <module>
+[stderr]     raise SystemExit(main())
+[stderr]                      ~~~~^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/scripts/finetune_gemma3_rama.py", line 549, in main
+[stderr]     result = trainer.train()
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/trainer.py", line 1559, in train
+[stderr]     return inner_training_loop(
+[stderr]         args=args,
+[stderr]     ...<2 lines>...
+[stderr]         ignore_keys_for_eval=ignore_keys_for_eval,
+[stderr]     )
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/trainer.py", line 1643, in _inner_training_loop
+[stderr]     self._run_epoch(
+[stderr]     ~~~~~~~~~~~~~~~^
+[stderr]         model=model,
+[stderr]         ^^^^^^^^^^^^
+[stderr]     ...<9 lines>...
+[stderr]         steps_trained_in_current_epoch=steps_trained_in_current_epoch,
+[stderr]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]     )
+[stderr]     ^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/trainer.py", line 1856, in _run_epoch
+[stderr]     batch_samples, num_items_in_batch = self.get_batch_samples(epoch_iterator, num_batches, self.args.device)
+[stderr]                                         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/trainer.py", line 2271, in get_batch_samples
+[stderr]     batch_samples.append(next(epoch_iterator))
+[stderr]                          ~~~~^^^^^^^^^^^^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/accelerate/data_loader.py", line 598, in __iter__
+[stderr]     next_batch = next(dataloader_iter)
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+[stderr]     data = self._next_data()
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+[stderr]     data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+[stderr]     data = [self.dataset[idx] for idx in possibly_batched_index]
+[stderr]             ~~~~~~~~~~~~^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/scripts/finetune_gemma3_rama.py", line 257, in __getitem__
+[stderr]     full, labels = self._encode_v3(record)
+[stderr]                    ~~~~~~~~~~~~~~~^^^^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/scripts/finetune_gemma3_rama.py", line 246, in _encode_v3
+[stderr]     raise ValueError(
+[stderr]     ...<2 lines>...
+[stderr]     )
+[stderr] ValueError: V3 record RAMA_65 tokenizes to 645 tokens, exceeding max_seq_length=512. V3 records are not silently truncated.
+[stderr] 
+[stderr]   1%|▏         | 14/992 [00:31<36:09,  2.22s/it]

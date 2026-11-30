@@ -1,0 +1,145 @@
+diff -ruN a/config.json b/config.json
+--- a/config.json	2026-11-23 02:31:08.684505151 +0000
++++ b/config.json	2026-11-23 02:31:08.700505151 +0000
+@@ -1,6 +1,6 @@
+ {
+   "paths": {
+-    "knowledge_store": "rama_data_room/knowledge_store/default",
++    "knowledge_store": "rama_data_room/knowledge_source/default",
+     "feedback_store": "rama_data_room/feedback_store/default/feedback_default.tsv",
+     "users_store": "users"
+   },
+@@ -61,7 +61,7 @@
+     "rrf_k": 60,
+     "max_expansions": 1,
+     "semantic_enabled": true,
+-    "embedding_model": "/Users/northiamran/Desktop/code/rama_main/default_embedding_model/nomic-embed-text-v1.5.Q6_K.gguf",
++    "embedding_model": "default_embedding_model/nomic-embed-text-v1.5.Q6_K.gguf",
+     "semantic_index": "data/derived/semantic.embeddings.npz",
+     "semantic_device": "cpu",
+     "precision": "auto",
+diff -ruN a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml	2026-11-23 02:31:08.684505151 +0000
++++ b/pyproject.toml	2026-11-23 02:31:08.700505151 +0000
+@@ -7,7 +7,9 @@
+ version = "0.2.0"
+ description = "Local philosophy and research assistant with retrieval-augmented generation"
+ requires-python = ">=3.10"
+-dependencies = ["torch>=2.2", "safetensors>=0.4", "PySide6>=6.5", "rama-shell>=0.3.1,<0.4"]
++# FIX(H3): cryptography, numpy, psutil were imported unconditionally but undeclared
++dependencies = ["torch>=2.2", "safetensors>=0.4", "PySide6>=6.5", "rama-shell>=0.3.1,<0.4",
++                "cryptography>=43", "numpy>=1.26", "psutil>=5.9"]
+ 
+ [project.optional-dependencies]
+ parquet = ["pyarrow>=14"]
+@@ -15,7 +17,9 @@
+ gemma = ["transformers>=5.10.1", "accelerate>=1.0", "huggingface_hub>=0.23", "peft>=0.13"]
+ qwen3 = ["transformers>=5.10.1", "accelerate>=1.0", "huggingface_hub>=0.23", "peft>=0.13"]
+ model-tester = ["transformers>=5.10.1", "accelerate>=1.0", "peft>=0.13"]
+-document-import = ["python-docx>=1.1", "pypdf>=4"]
++document-import = ["python-docx>=1.1", "pypdf>=4", "beautifulsoup4>=4.12", "ebooklib>=0.18"]
++gguf = ["llama-cpp-python>=0.3"]
++email = ["resend>=2.0"]
+ test = ["pytest>=8.0"]
+ 
+ [project.scripts]
+diff -ruN a/webapp/communication.py b/webapp/communication.py
+--- a/webapp/communication.py	2026-11-23 02:31:08.684505151 +0000
++++ b/webapp/communication.py	2026-11-23 02:31:08.700505151 +0000
+@@ -6,7 +6,10 @@
+ from collections.abc import Mapping, Sequence
+ from dataclasses import asdict, dataclass
+ 
+-from rama_slm.engines.input_processor import process_input
++try:
++    from rama_slm.engines.input_processor import process_input
++except ImportError:  # FIX(H2): rama_slm.engines is not shipped; a hard import took the whole server down
++    from webapp.input_processor_fallback import process_input
+ 
+ 
+ DEFAULT_WORD_TARGETS = {
+diff -ruN a/webapp/config_resolver.py b/webapp/config_resolver.py
+--- a/webapp/config_resolver.py	2026-11-23 02:31:08.684505151 +0000
++++ b/webapp/config_resolver.py	2026-11-23 02:31:08.700505151 +0000
+@@ -19,6 +19,16 @@
+     "do_sample", "num_beams", "context_length", "min_p", "thinking_mode",
+ )
+ 
++# FIX(H1): referenced by retrieval_for_request but never defined -> NameError on every
++# request that carried app retrieval settings. Allowlist = the documented retrieval keys
++# minus anything that names a filesystem path or loader (semantic_index, embedding_model,
++# revision, trust_remote_code), which must stay admin-only.
++_ALLOWED_RET_KEYS = frozenset({
++    "candidate_limits", "record_limits", "rrf_k", "max_expansions", "semantic_enabled",
++    "query_prefix", "document_prefix", "pooling", "max_sequence_tokens",
++    "chunk_tokens", "chunk_overlap_tokens", "embedding_batch_size",
++})
++
+ # app-config generation keys that must NOT override per-request auto budgets
+ _APP_GEN_SKIP = {"max_new_tokens", "context_length"}
+ 
+diff -ruN a/webapp/input_processor_fallback.py b/webapp/input_processor_fallback.py
+--- a/webapp/input_processor_fallback.py	1970-01-01 00:00:00.000000000 +0000
++++ b/webapp/input_processor_fallback.py	2026-11-23 02:31:08.704505151 +0000
+@@ -0,0 +1,31 @@
++"""Deterministic fallback for ``rama_slm.engines.input_processor.process_input``.
++
++Used only when the full Rama engine package is not installed. It returns the
++two keys the communication planner reads (``topic`` and ``reasoning_mode``).
++"""
++from __future__ import annotations
++
++import re
++
++_TOPICS = (
++    ("ethics", r"\b(ethic|moral|virtue|ought|right and wrong|duty|good life)"),
++    ("meaning_of_life", r"\b(meaning of life|purpose of life|why are we here|meaningful life)"),
++    ("free_will", r"\b(free will|determinism|compatibilis)"),
++    ("knowledge", r"\b(epistemolog|knowledge|justified|belief|skeptic)"),
++    ("metaphysics", r"\b(metaphysic|existence|being|reality|substance|ontology|consciousness)"),
++    ("political_philosophy", r"\b(justice|state|government|democra|rights|liberty|rawls|hobbes|locke)"),
++)
++_MODES = (
++    ("comparison", r"\b(compare|contrast|difference between|versus|vs\.?)\b"),
++    ("criticism", r"\b(critique|criticis|weakness|objection|flaw)"),
++    ("synthesis", r"\b(synthesi[sz]e|combine|integrate|reconcile)"),
++    ("definition", r"^\s*(what is|define|what does .* mean)"),
++    ("argument", r"\b(argue|argument|prove|justify)"),
++)
++
++
++def process_input(text: str) -> dict:
++    lowered = (text or "").casefold()
++    topic = next((name for name, pattern in _TOPICS if re.search(pattern, lowered)), "general_philosophy")
++    mode = next((name for name, pattern in _MODES if re.search(pattern, lowered)), "question_answering")
++    return {"topic": topic, "reasoning_mode": mode, "text": text}
+diff -ruN a/webapp/routes_extra.py b/webapp/routes_extra.py
+--- a/webapp/routes_extra.py	2026-11-23 02:31:08.684505151 +0000
++++ b/webapp/routes_extra.py	2026-11-23 02:31:08.700505151 +0000
+@@ -431,8 +431,14 @@
+     from pathlib import Path
+     from urllib.parse import parse_qs
+     from webapp.server import PROJECT_ROOT
+-    host = (h.headers.get("Host") or "").split(":")[0]
+-    if host not in {"127.0.0.1", "localhost", "::1"}:
++    # FIX(C1): the Host header is client-controlled ("Host: localhost" from any LAN machine
++    # passed this check). Use the socket peer address instead.
++    import ipaddress
++    try:
++        peer_is_local = ipaddress.ip_address(h.client_address[0]).is_loopback
++    except (ValueError, IndexError, TypeError):
++        peer_is_local = False
++    if not peer_is_local:
+         return h._error(HTTPStatus.FORBIDDEN, "Local host required.") or True
+     params = parse_qs(query)
+     raw = (params.get("path") or [""])[0]
+@@ -445,7 +451,8 @@
+         return h._error(HTTPStatus.BAD_REQUEST, "Invalid path.") or True
+     # S-02: allowlist browse roots — home dir and project tree only
+     _allowed = [Path.home().resolve(), PROJECT_ROOT.resolve()]
+-    if not any(target == root or str(target).startswith(str(root) + "/") for root in _allowed):
++    # FIX(C1b): str(root) + "/" never matches on Windows (backslash separators); use path semantics
++    if not any(target == root or target.is_relative_to(root) for root in _allowed):
+         return h._error(HTTPStatus.FORBIDDEN, "Browse is restricted to your home folder and project directories.") or True
+     # never descend into credential/secret directories
+     _DENY = {

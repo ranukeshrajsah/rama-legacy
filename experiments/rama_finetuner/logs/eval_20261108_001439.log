@@ -1,0 +1,39 @@
+Comparing 14 held-out questions on mps.
+W1108 00:14:42.966000 60694 .venv/lib/python3.15/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/236 [00:00<03:20,  1.17it/s]
+Loading weights: 100%|██████████| 236/236 [00:00<00:00, 275.76it/s]
+RFT_PROGRESS base 1/14
+RFT_PROGRESS base 2/14
+RFT_PROGRESS base 3/14
+RFT_PROGRESS base 4/14
+RFT_PROGRESS base 5/14
+RFT_PROGRESS base 6/14
+RFT_PROGRESS base 7/14
+RFT_PROGRESS base 8/14
+RFT_PROGRESS base 9/14
+RFT_PROGRESS base 10/14
+RFT_PROGRESS base 11/14
+RFT_PROGRESS base 12/14
+RFT_PROGRESS base 13/14
+RFT_PROGRESS base 14/14
+
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/236 [00:00<02:57,  1.33it/s]
+Loading weights: 100%|██████████| 236/236 [00:00<00:00, 312.01it/s]
+RFT_PROGRESS adapter 1/14
+RFT_PROGRESS adapter 2/14
+RFT_PROGRESS adapter 3/14
+RFT_PROGRESS adapter 4/14
+RFT_PROGRESS adapter 5/14
+RFT_PROGRESS adapter 6/14
+RFT_PROGRESS adapter 7/14
+RFT_PROGRESS adapter 8/14
+RFT_PROGRESS adapter 9/14
+RFT_PROGRESS adapter 10/14
+RFT_PROGRESS adapter 11/14
+RFT_PROGRESS adapter 12/14
+RFT_PROGRESS adapter 13/14
+RFT_PROGRESS adapter 14/14
+RFT_REPORT /Users/northiamran/Desktop/rama_main/experiments/rama_finetuner/evaluations/eval_20261108_001439.json

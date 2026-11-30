@@ -1,0 +1,60 @@
+[stdout] Comparing 3 held-out examples on mps.
+[stderr] W1108 09:02:21.796000 87578 .venv/lib/python3.15/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stderr] 
+[stderr] Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+[stderr] Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+[stderr] Traceback (most recent call last):
+[stderr]   File "<frozen runpy>", line 201, in _run_module_as_main
+[stderr]   File "<frozen runpy>", line 87, in _run_code
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_finetuner/evaluate_compare.py", line 199, in <module>
+[stderr]     raise SystemExit(main())
+[stderr]                      ~~~~^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_finetuner/evaluate_compare.py", line 146, in main
+[stderr]     base_outputs = _generate(model_path, None, cases, args.device, args.max_new_tokens, "base")
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_finetuner/evaluate_compare.py", line 43, in _generate
+[stderr]     generator = Gemma3Generator(model_path, device=device, adapter_path=adapter_path)
+[stderr]   File "/Users/northiamran/Desktop/rama_main/rama_slm/model/gemma3.py", line 42, in __init__
+[stderr]     self.model = model_class.from_pretrained(str(self.model_path), **load_options)
+[stderr]                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/models/auto/auto_factory.py", line 406, in from_pretrained
+[stderr]     return model_class.from_pretrained(
+[stderr]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[stderr]         pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+[stderr]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]     )
+[stderr]     ^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/modeling_utils.py", line 4353, in from_pretrained
+[stderr]     loading_info, disk_offload_index = cls._load_pretrained_model(
+[stderr]                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[stderr]         model, state_dict, checkpoint_files, load_config
+[stderr]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]     )
+[stderr]     ^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/modeling_utils.py", line 4498, in _load_pretrained_model
+[stderr]     loading_info, disk_offload_index = convert_and_load_state_dict_in_model(
+[stderr]                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[stderr]         model=model,
+[stderr]         ^^^^^^^^^^^^
+[stderr]     ...<2 lines>...
+[stderr]         disk_offload_index=disk_offload_index,
+[stderr]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[stderr]     )
+[stderr]     ^
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/core_model_loading.py", line 1791, in convert_and_load_state_dict_in_model
+[stderr]     realized_value = mapping.convert(
+[stderr]         first_param_name,
+[stderr]     ...<3 lines>...
+[stderr]         loading_info=loading_info,
+[stderr]     )
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/core_model_loading.py", line 1055, in convert
+[stderr]     collected_tensors = self.materialize_tensors()
+[stderr]   File "/Users/northiamran/Desktop/rama_main/.venv/lib/python3.15/site-packages/transformers/core_model_loading.py", line 1017, in materialize_tensors
+[stderr]     tensors = [future.result() for future in tensors if future.result() is not None]
+[stderr]                                                         ~~~~~~~~~~~~~^^
+[stderr]   File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 449, in result
+[stderr]     self._condition.wait(timeout)
+[stderr]     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[stderr]   File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 363, in wait
+[stderr]     waiter.acquire()
+[stderr]     ~~~~~~~~~~~~~~^^
+[stderr] KeyboardInterrupt

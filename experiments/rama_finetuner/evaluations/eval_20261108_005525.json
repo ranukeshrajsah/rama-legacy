@@ -1,0 +1,158 @@
+{
+  "schema_version": "rama.finetuner.evaluation.v1",
+  "created_at": "2026-11-07T19:11:01.413851+00:00",
+  "base_model": "/Users/northiamran/Desktop/rama_main/gemma-3-270m-it",
+  "adapter": "/Users/northiamran/Desktop/rama_main/checkpoints/checkpoint_gemma_2",
+  "test_data": "/Users/northiamran/Desktop/rama_main/data/processed/ramai01_gemma3_270m/test.jsonl",
+  "report_path": "/Users/northiamran/Desktop/rama_main/experiments/rama_finetuner/evaluations/eval_20261108_005525.json",
+  "device_requested": "mps",
+  "max_new_tokens": 160,
+  "records_evaluated": 3,
+  "evaluation_note": "Outputs are deterministic drafts for side-by-side human review. This report does not claim an automatic quality score.",
+  "comparisons": [
+    {
+      "record_id": "RAMA_214",
+      "question": "How is contemplation different from rumination?",
+      "reference_answer": "Contemplation is sustained attention intended to understand an object or experience; rumination is often repetitive thinking that circles around distress without clarifying or resolving it. The boundary is not always sharp. A useful test is whether reflection yields new understanding or simply repeats the same unexamined concern.",
+      "base_answer": "The difference between contemplation and rumination lies in their underlying mechanisms and the types of information they seek to convey.\n\nContemplation is a process of focused thought and reflection, often involving a sense of inner peace and understanding. It involves a deep engagement with one's own thoughts and feelings. This focus can be achieved through various methods, such as meditation, mindfulness, or simply being present in the moment.\n\nRumination, on the other hand, is an action or state of mind that is driven by a desire to avoid dwelling on past events or to escape negative emotions. It is typically a more passive and unconscious process, often fueled by a desire to alleviate stress or anxiety.\n\nIn essence, contemplation is a deliberate and sustained effort to understand oneself and one's experiences, while rumination",
+      "adapter_answer": "Contemplation involves focusing attention on something, whether it is an object, thought, feeling, or experience. Rumination is a habitual pattern of thinking about something without considering its content. Both can be useful practices, but they should not be treated as substitutes for healthy self-reflection.\n\n\n\nCSE: A person may consider what they are thinking about, but this does not automatically make the activity itself good or meaningful. The person may still need time to reflect, understand their own thoughts, and identify what matters most.\n\n\n मानல்ல। A person can also think about something without being entirely consumed by it. Contemplation is a process of examining one's awareness rather than treating it as a finished product.",
+      "base_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit",
+        "fallback_reason": "invalid or empty output",
+        "fallback_from_device": "mps",
+        "requested_before_fallback": 160
+      },
+      "adapter_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit",
+        "fallback_reason": "invalid or empty output",
+        "fallback_from_device": "mps",
+        "requested_before_fallback": 160
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_194",
+      "question": "Does falsifiability alone define science?",
+      "reference_answer": "Falsifiability is influential because a claim that forbids no possible observation is difficult to test empirically. But philosophers debate whether it is a sufficient boundary between science and non-science: real research often relies on auxiliary assumptions, and some scientific claims are tested indirectly. It is a useful criterion, not a universally accepted complete test.",
+      "base_answer": "False\n নাですが、\n पुढेही नाहीছি। धन्यवाद! hands down, falsifiability alone defines science. गाయితే,\n डीँक आहे,注释",
+      "adapter_answer": "Falsifiability is one possible form of scientific truth that can be supported by evidence. It does not require every fact to be true, nor does it require an independent explanation. A theory’s claims must be justified in relation to its available evidence and its explanatory power.\n\n\n\nCSE 2010, 3-5.\n\n\nCSE 2010, 3-5.\n\n मानती है कि एक теория должна быть обоснованной, если она имеет достаточно доказательства, подтвержденное или экспериментальное подтверждение. सत्य के लिए कुछ सामान्य основания हैं। Примеры включают:\n\n*   **Доказательство, подтвержденное или экспериментальное подтверждение:** Если теория основана",
+      "base_generation": {
+        "prompt_tokens": 185,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 185,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_174",
+      "question": "What are possible worlds in philosophy?",
+      "reference_answer": "Possible worlds are a way to represent how things could have been, and philosophers use them to analyze possibility, necessity, and counterfactuals. Some treat worlds as useful abstract representations; others defend stronger metaphysical accounts. Talk of possible worlds need not commit someone to the literal existence of many universes.",
+      "base_answer": "Okay, I understand. I will focus on producing the provided output for the input, maintaining the requested task and format while avoiding inventing facts or sources. Let's begin!\n নাですが、どのような世界が考えられるのでしょうか？\n आणखी何か質問があれば、お気軽にお尋ねください。\n धन्यवाद! hands up. असताना、どのような世界が考えられるのか、具体的な内容を教えてください。 দামে,",
+      "adapter_answer": "Possible worlds are realms where events occur, but they do not necessarily describe reality as it is. Philosophers debate whether these realms can be understood or whether they provide an alternative account of what exists. A strong argument against one possibility is that the world is fundamentally unreal.\n\n\n\n\n\n मानती है कि мир не является реальностью, потому что его невозможно представить в том, что мы его знаем. म्हणता है कि это фундаментальное ограничение, которое не может быть объяснено другими объяснениями.\n। सत्य के कुछ उदाहरण हैं जो वास्तविकता को दर्शाते हैं, जैसे एक бесконечная Вселенная или одна из бесконечных реальностей. Однако эти примеры не являются истинной реальностью",
+      "base_generation": {
+        "prompt_tokens": 180,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 180,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    }
+  ]
+}

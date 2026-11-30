@@ -1,0 +1,5 @@
+Sydney E2E fixture.
+
+This small note exists so the Playwright suite can upload, index and ask
+questions against a known corpus. The capital of France is Paris.
+The capital of Japan is Tokyo.

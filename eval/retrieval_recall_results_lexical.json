@@ -1,0 +1,367 @@
+{
+  "n_cases": 56,
+  "n_answerable": 46,
+  "mode": "standard",
+  "top_k": 8,
+  "ks": [
+    5,
+    8
+  ],
+  "elapsed_s": 48.4,
+  "systems": {
+    "pipeline": {
+      "overall": {
+        "recall@5": 0.8261,
+        "precision@5": 0.3087,
+        "hit@5": 0.8261,
+        "recall@8": 0.8478,
+        "precision@8": 0.2337,
+        "hit@8": 0.8478,
+        "mrr": 0.6638
+      },
+      "by_collection": {
+        "astronomy": {
+          "recall@5": 0.75,
+          "precision@5": 0.3,
+          "hit@5": 0.75,
+          "recall@8": 0.75,
+          "precision@8": 0.2188,
+          "hit@8": 0.75,
+          "mrr": 0.625
+        },
+        "chemistry": {
+          "recall@5": 0.8,
+          "precision@5": 0.2,
+          "hit@5": 0.8,
+          "recall@8": 0.8,
+          "precision@8": 0.175,
+          "hit@8": 0.8,
+          "mrr": 0.2567
+        },
+        "computer_science": {
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.4688,
+          "hit@8": 1.0,
+          "mrr": 1.0
+        },
+        "earth_science": {
+          "recall@5": 1.0,
+          "precision@5": 0.3,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "hit@8": 1.0,
+          "mrr": 0.8333
+        },
+        "economics": {
+          "recall@5": 1.0,
+          "precision@5": 0.55,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "hit@8": 1.0,
+          "mrr": 0.875
+        },
+        "evolutionary_biology": {
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.3333,
+          "hit@8": 1.0,
+          "mrr": 0.6667
+        },
+        "mathematics": {
+          "recall@5": 0.75,
+          "precision@5": 0.5,
+          "hit@5": 0.75,
+          "recall@8": 0.75,
+          "precision@8": 0.3438,
+          "hit@8": 0.75,
+          "mrr": 0.75
+        },
+        "microbiology": {
+          "recall@5": 0.6667,
+          "precision@5": 0.2667,
+          "hit@5": 0.6667,
+          "recall@8": 1.0,
+          "precision@8": 0.2917,
+          "hit@8": 1.0,
+          "mrr": 0.3056
+        },
+        "physics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "recall@8": 0.0,
+          "precision@8": 0.0,
+          "hit@8": 0.0,
+          "mrr": 0.0
+        },
+        "rama_corpus": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "hit@8": 1.0,
+          "mrr": 0.9375
+        },
+        "trusted_feedback": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "hit@8": 1.0,
+          "mrr": 0.8333
+        }
+      },
+      "abstention": {
+        "n": 10,
+        "empty_rate": 0.0,
+        "mean_results": 8.0,
+        "mean_top_score": 0.4266
+      }
+    },
+    "sydney": {
+      "overall": {
+        "recall@5": 0.8043,
+        "precision@5": 0.2783,
+        "hit@5": 0.8043,
+        "recall@8": 0.8478,
+        "precision@8": 0.231,
+        "hit@8": 0.8478,
+        "mrr": 0.6545
+      },
+      "by_collection": {
+        "astronomy": {
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@5": 0.5,
+          "recall@8": 0.5,
+          "precision@8": 0.1562,
+          "hit@8": 0.5,
+          "mrr": 0.5
+        },
+        "chemistry": {
+          "recall@5": 0.8,
+          "precision@5": 0.24,
+          "hit@5": 0.8,
+          "recall@8": 0.8,
+          "precision@8": 0.175,
+          "hit@8": 0.8,
+          "mrr": 0.3067
+        },
+        "computer_science": {
+          "recall@5": 1.0,
+          "precision@5": 0.45,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.4688,
+          "hit@8": 1.0,
+          "mrr": 0.875
+        },
+        "earth_science": {
+          "recall@5": 1.0,
+          "precision@5": 0.35,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "hit@8": 1.0,
+          "mrr": 0.8333
+        },
+        "economics": {
+          "recall@5": 1.0,
+          "precision@5": 0.5,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "hit@8": 1.0,
+          "mrr": 0.75
+        },
+        "evolutionary_biology": {
+          "recall@5": 0.6667,
+          "precision@5": 0.4,
+          "hit@5": 0.6667,
+          "recall@8": 1.0,
+          "precision@8": 0.3333,
+          "hit@8": 1.0,
+          "mrr": 0.5417
+        },
+        "mathematics": {
+          "recall@5": 1.0,
+          "precision@5": 0.35,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "hit@8": 1.0,
+          "mrr": 0.8
+        },
+        "microbiology": {
+          "recall@5": 0.6667,
+          "precision@5": 0.2667,
+          "hit@5": 0.6667,
+          "recall@8": 1.0,
+          "precision@8": 0.2917,
+          "hit@8": 1.0,
+          "mrr": 0.4722
+        },
+        "physics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "recall@8": 0.0,
+          "precision@8": 0.0,
+          "hit@8": 0.0,
+          "mrr": 0.0
+        },
+        "rama_corpus": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "hit@8": 1.0,
+          "mrr": 0.9375
+        },
+        "trusted_feedback": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "hit@8": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "abstention": {
+        "n": 10,
+        "empty_rate": 0.0,
+        "mean_results": 8.0,
+        "mean_top_score": 0.3798
+      }
+    },
+    "sydney_rerank": {
+      "overall": {
+        "recall@5": 0.2609,
+        "precision@5": 0.0913,
+        "hit@5": 0.2609,
+        "recall@8": 0.3261,
+        "precision@8": 0.0897,
+        "hit@8": 0.3261,
+        "mrr": 0.1812
+      },
+      "by_collection": {
+        "astronomy": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "recall@8": 0.0,
+          "precision@8": 0.0,
+          "hit@8": 0.0,
+          "mrr": 0.0
+        },
+        "chemistry": {
+          "recall@5": 0.2,
+          "precision@5": 0.04,
+          "hit@5": 0.2,
+          "recall@8": 0.2,
+          "precision@8": 0.075,
+          "hit@8": 0.2,
+          "mrr": 0.1
+        },
+        "computer_science": {
+          "recall@5": 0.75,
+          "precision@5": 0.3,
+          "hit@5": 0.75,
+          "recall@8": 0.75,
+          "precision@8": 0.2812,
+          "hit@8": 0.75,
+          "mrr": 0.625
+        },
+        "earth_science": {
+          "recall@5": 0.25,
+          "precision@5": 0.15,
+          "hit@5": 0.25,
+          "recall@8": 0.25,
+          "precision@8": 0.125,
+          "hit@8": 0.25,
+          "mrr": 0.125
+        },
+        "economics": {
+          "recall@5": 0.75,
+          "precision@5": 0.35,
+          "hit@5": 0.75,
+          "recall@8": 0.75,
+          "precision@8": 0.2812,
+          "hit@8": 0.75,
+          "mrr": 0.55
+        },
+        "evolutionary_biology": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "recall@8": 0.3333,
+          "precision@8": 0.0833,
+          "hit@8": 0.3333,
+          "mrr": 0.0556
+        },
+        "mathematics": {
+          "recall@5": 0.5,
+          "precision@5": 0.1,
+          "hit@5": 0.5,
+          "recall@8": 0.5,
+          "precision@8": 0.0625,
+          "hit@8": 0.5,
+          "mrr": 0.375
+        },
+        "microbiology": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "recall@8": 0.0,
+          "precision@8": 0.0,
+          "hit@8": 0.0,
+          "mrr": 0.0
+        },
+        "physics": {
+          "recall@5": 0.25,
+          "precision@5": 0.05,
+          "hit@5": 0.25,
+          "recall@8": 0.25,
+          "precision@8": 0.0312,
+          "hit@8": 0.25,
+          "mrr": 0.125
+        },
+        "rama_corpus": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "recall@8": 0.25,
+          "precision@8": 0.0312,
+          "hit@8": 0.25,
+          "mrr": 0.0335
+        },
+        "trusted_feedback": {
+          "recall@5": 0.3333,
+          "precision@5": 0.0667,
+          "hit@5": 0.3333,
+          "recall@8": 0.3333,
+          "precision@8": 0.0417,
+          "hit@8": 0.3333,
+          "mrr": 0.0667
+        }
+      },
+      "abstention": {
+        "n": 10,
+        "empty_rate": 0.0,
+        "mean_results": 8.0,
+        "mean_top_score": 1.0468
+      }
+    }
+  }
+}

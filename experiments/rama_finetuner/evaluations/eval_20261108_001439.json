@@ -1,0 +1,664 @@
+{
+  "schema_version": "rama.finetuner.evaluation.v1",
+  "created_at": "2026-11-07T18:31:33.572483+00:00",
+  "base_model": "/Users/northiamran/Desktop/rama_main/gemma-3-270m-it",
+  "adapter": "/Users/northiamran/Desktop/rama_main/checkpoints/checkpoint_gemma_2",
+  "test_data": "/Users/northiamran/Desktop/rama_main/data/processed/ramai01_gemma3_270m_plus_ramafinetune1/test.jsonl",
+  "report_path": "/Users/northiamran/Desktop/rama_main/experiments/rama_finetuner/evaluations/eval_20261108_001439.json",
+  "device_requested": "mps",
+  "max_new_tokens": 160,
+  "records_evaluated": 14,
+  "evaluation_note": "Outputs are deterministic drafts for side-by-side human review. This report does not claim an automatic quality score.",
+  "comparisons": [
+    {
+      "record_id": "RAMA_44",
+      "question": "What does the Buddhist doctrine of no-self deny?",
+      "reference_answer": "The Buddhist doctrine of no-self, known as Anattā in Pali and Anātman in Sanskrit, denies the existence of a permanent, independent, unchanging essence that can be identified as the true self behind or within the changing processes of human existence. It does not deny that human beings exist conventionally, that individuals have experiences, that consciousness occurs, or that people possess memories, intentions, personalities, relationships, and moral responsibilities. Rather, it questions whether any of these phenomena, individually or collectively, constitute an eternal and independently existing self. The Buddha examines this question through the five aggregates (Pañcakkhandhā): material form (Rūpa), feeling (Vedanā), perception (Saññā), mental formations (Saṅkhārā), and consciousness (Viññāṇa). These aggregates describe the principal dimensions of embodied and psychological experience. The body changes, feelings arise and disappear, perceptions vary, mental formations develop and dissolve, and consciousness occurs through conditions. None of these can be demonstrated to be permanently stable, entirely independent, or completely subject to one's control. The Buddha therefore challenges the assumption that any aggregate can properly be regarded as an eternal self. In the Anattalakkhaṇa Sutta (Saṃyutta Nikāya 22.59), he examines each aggregate and asks whether it is permanent or impermanent. If impermanent, it is subject to change and therefore cannot provide unconditional security. He further questions whether something impermanent, vulnerable to affliction, and not entirely controllable should be regarded as \"This is mine, this I am, this is my self.\" The answer is no. An important distinction follows: Buddhism does not deny the existence of the person as a conventional designation for a continuously changing organism and its psychological processes. It denies that this person contains an independently established, permanent metaphysical owner of those processes. For example, a person may remember childhood experiences and recognise continuity between their childhood and present identity. Buddhism does not need to deny that continuity. It questions whether continuity requires an unchanging essence. A river remains recognisable as a river despite the continuous movement and replacement of its water. Similarly, a person can retain conventional identity through changing bodily, psychological, and relational conditions without requiring an eternal self-substance. This also explains why Buddhism does not equate no-self with nihilism. Actions still have consequences, intentions still matter, suffering still occurs, and ethical responsibility remains meaningful. The absence of an eternal self does not imply the absence of a causally continuous person. In Buddhist thought, continuity is explained through dependent origination rather than through an unchanging soul. There is, however, a fundamental philosophical distinction between Buddhism and Advaita Vedānta. Advaita maintains that the changing body, mind, and ego are not the ultimate Self; the true Self is Ātman, pure consciousness, ultimately identical with Brahman. Early Buddhism does not make this substitution. It does not identify pure consciousness as an eternal personal essence either, because consciousness itself is examined as conditioned and impermanent. This is one of the most important differences between the two traditions. Nevertheless, the doctrine of no-self should not be interpreted as a claim that awareness is unreal or that experience does not occur. It concerns the inability to establish an independently existing, permanent subject behind experience. Whether consciousness could have some ultimate status beyond the formulations of early Buddhist analysis is a question that later Buddhist philosophical traditions have approached differently, and it should not be answered by simply importing Advaitic assumptions into Buddhism. Ultimately, Anattā denies the permanent owner, not the occurrence of experience; the independent essence, not conventional existence; and the unchanging self-substance, not the continuity of a living person. Its central philosophical challenge is to examine whether what we ordinarily call \"I\" is an independently existing reality or a designation arising through interconnected, changing physical and psychological processes.",
+      "base_answer": "The Buddhist doctrine of no-self denies the existence of a self in the sense that it is an independent entity that can be seen as a separate entity.\n असताना, \"No-self\" is a concept that is not directly supported by the Buddhist teachings.ிருந்து, এই statementটি ভুল। hands down, the Buddhist doctrine of no-self is a fundamental aspect of Buddhist philosophy and practice.",
+      "adapter_answer": "The doctrine denies the existence of an independent self that is ultimately dependent on an external body or mind. It asks whether an individual can attain liberation through their own actions and experiences. Buddhist traditions differ in how they interpret this doctrine, but it remains one of the most important philosophical positions in Buddhism.\n\n\n\nCSE 1000. The doctrine is not simply a statement about what a person should be; it is a central principle of Buddhist philosophy that challenges the idea that an individual possesses an independent essence. Its application is particularly important because Buddhist texts often treat the concept of non-self as a fundamental aspect of reality rather than treating it as a separate entity that cannot be reduced to a physical body.\n\n\n मानपाईடுவேன்।",
+      "base_generation": {
+        "prompt_tokens": 181,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit",
+        "fallback_reason": "invalid or empty output",
+        "fallback_from_device": "mps",
+        "requested_before_fallback": 160
+      },
+      "adapter_generation": {
+        "prompt_tokens": 181,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit",
+        "fallback_reason": "invalid or empty output",
+        "fallback_from_device": "mps",
+        "requested_before_fallback": 160
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_144",
+      "question": "How should a thought experiment be used in philosophy?",
+      "reference_answer": "A thought experiment isolates an imagined case to test a principle, clarify concepts, or reveal an implication. Its result depends on whether the scenario is coherent and whether the intuitions it elicits are reliable. It can expose a problem, but it rarely settles a debate without further argument and comparison with alternatives.",
+      "base_answer": "Okay, I understand. I will focus on using the provided information to generate a thought experiment that explores the philosophical implications of the given topic. I will avoid inventing any facts or sources, and I will strive to provide a clear and concise answer based on the provided context. Let's begin!\n নাですが、どのような思考実験が考えられますか？\n\n\n\n मानवी अनुभव आणि विचारणांच्या आधिल्यानुसार, मला काहीतरीही कल्पना करायला आवडेल। उदाहरणार्थ, एखाद्या विशिष्ट विषयावर एक प्रश्न किंवा आव्हान निर्माण करणे यासारख्या गोष्टींचा",
+      "adapter_answer": "A thought experiment asks whether a proposed conclusion is logically justified by its premises. It can reveal assumptions, expose fallacies, or show that a hypothesis is too broad. A careful analysis helps distinguish logical justification from an unjustified assumption. The question also encourages discussion about what counts as valid evidence and how reasoning can be fair.\n\n\n\n pesticide efficacy is one possible measure of validity; it alone does not establish that a conclusion is true. A thoughtful test should assess whether the argument’s premises are supported and whether the conclusions are reasonable.\n\nपणे असे म्हणता येईल की, a thought experiment can reveal a problem rather than proving it. Its purpose is not to prove every flaw in the argument, but to ask which premises are relevant and why they support the conclusion",
+      "base_generation": {
+        "prompt_tokens": 179,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 179,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_154",
+      "question": "How does intellectual humility improve inquiry?",
+      "reference_answer": "Intellectual humility helps inquiry when it leads a person to calibrate confidence, seek relevant evidence, and revise beliefs when reasons warrant. It is not self-doubt for its own sake or treating every view as equally plausible. The virtue combines openness to correction with willingness to reach justified conclusions.",
+      "base_answer": "The answer is **intellectual humility**.\n धन्यवाद। hands up.ித்து, सी आणखी ধন্যবাদ।",
+      "adapter_answer": "Intellectual humility makes us more willing to revise assumptions when evidence shows that they are flawed or incomplete. It trains us to ask questions that are open to alternative explanations rather than assuming that every explanation is correct. This can reduce uncertainty while still allowing us to assess what we have learned.\n\n\n\nCSE 1010: Aims of knowledge.\n\n\n\n\n\n मानकर कोई ठोस نتیجه नहीं दिया जा सकता है। Intellectual humility requires careful reading of evidence, an awareness of its limitations, and a willingness to revise if necessary.\n\n\n\n\n तरस और ignorance का एक सामान्यيدة है। सत्य के लिए",
+      "base_generation": {
+        "prompt_tokens": 177,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 177,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_164",
+      "question": "What do philosophers mean by objective moral truth?",
+      "reference_answer": "An objective moral truth would hold independently of a particular person’s or society’s approval. Moral realists generally defend such truths, while anti-realists explain moral claims in other ways. Even among realists, there is disagreement about what moral facts are and how people could know them.",
+      "base_answer": "Philosophers often refer to objective moral truth as \"objective morality.\" This means that there is no subjective judgment or belief about what is right or wrong. It is based on principles of reason, logic, and observation.\n असताना, \"objective morality\"とは、ある特定の価値観や信念に基づいて、その価値を判断する行為や行動の基準として捉えられていることが多い。 पुढेही काहीतरी आहे! धन्यवाद। hands up. वेळी நன்றிGrazie.",
+      "adapter_answer": "Philosophers ask what is true about how people ought to live. Objective truth can help identify which principles matter and why, but it does not establish that every action is morally good. A philosopher’s judgment depends on evidence, context, and the values of the time.\n\n\n\nCSE (Committee on Serious Serious Conduct) in the UK has been particularly influential in this area, though its impact varies across institutions and contexts. Its main arguments concern whether a person’s conduct is justified because it is objectively true, or whether it is unjust because it violates one’s rights. The committee’s conclusions have been debated since its inception.\n\n\nNSE (National Equity Commission) in India also publishes an annual report on ethical standards and the status of human",
+      "base_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_174",
+      "question": "What are possible worlds in philosophy?",
+      "reference_answer": "Possible worlds are a way to represent how things could have been, and philosophers use them to analyze possibility, necessity, and counterfactuals. Some treat worlds as useful abstract representations; others defend stronger metaphysical accounts. Talk of possible worlds need not commit someone to the literal existence of many universes.",
+      "base_answer": "Okay, I understand. I will focus on producing the provided output for the input, maintaining the requested task and format while avoiding inventing facts or sources. Let's begin!\n নাですが、どのような世界が考えられるのでしょうか？\n आणखी何か質問があれば、お気軽にお尋ねください。\n धन्यवाद! hands up. असताना、どのような世界が考えられるのか、具体的な内容を教えてください。 দামে,",
+      "adapter_answer": "Possible worlds are realms where events occur, but they do not necessarily describe reality as it is. Philosophers debate whether these realms can be understood or whether they provide an alternative account of what exists. A strong argument against one possibility is that the world is fundamentally unreal.\n\n\n\n\n\n मानती है कि мир не является реальностью, потому что его невозможно представить в том, что мы его знаем. म्हणता है कि это фундаментальное ограничение, которое не может быть объяснено другими объяснениями.\n। सत्य के कुछ उदाहरण हैं जो वास्तविकता को दर्शाते हैं, जैसे एक бесконечная Вселенная или одна из бесконечных реальностей. Однако эти примеры не являются истинной реальностью",
+      "base_generation": {
+        "prompt_tokens": 180,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 180,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_184",
+      "question": "Why is subjective experience philosophically puzzling?",
+      "reference_answer": "Physical descriptions explain many functions and mechanisms, yet it remains disputed how they explain the felt quality of experience. This is often called the hard problem, though some philosophers reject the framing or argue that cognitive explanations can dissolve it. A good answer identifies the explanatory challenge without declaring physicalism refuted.",
+      "base_answer": "Subjective experience philosophically puzzling is due to the inherent subjectivity of human perception and understanding. The way we interpret information, weigh different perspectives, and form our own judgments about reality is inherently shaped by our individual experiences and biases. This subjective nature makes it difficult to objectively assess the validity of claims made by others, even if they are based on shared beliefs or values.\n असताना,私たちは、その情報が、その人の考え方や信念に合致しているか、または、その情報が、その人の考え方や信念に合致していないかという、異なる視点から評価する。",
+      "adapter_answer": "Some theories connect subjective experience with physical processes such as perception, but these connections remain contested. Philosophers ask whether experience can be fully explained by what it means to be conscious. The problem is that many descriptions of consciousness seem to require an external world, while subjective experience requires a separate, nonphysical source.\n\n\n\nCSE 10.2: A person may describe their own experience in ways that do not necessarily require a description of another person. This raises questions about how experience can be justified and why we distinguish subjective experience from objective reality.\n\n\n मान anderes)।\n\n तरून्य।",
+      "base_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_194",
+      "question": "Does falsifiability alone define science?",
+      "reference_answer": "Falsifiability is influential because a claim that forbids no possible observation is difficult to test empirically. But philosophers debate whether it is a sufficient boundary between science and non-science: real research often relies on auxiliary assumptions, and some scientific claims are tested indirectly. It is a useful criterion, not a universally accepted complete test.",
+      "base_answer": "False\n নাですが、\n पुढेही नाहीছি। धन्यवाद! hands down, falsifiability alone defines science. गाయితే,\n डीँक आहे,注释",
+      "adapter_answer": "Falsifiability is one possible form of scientific truth that can be supported by evidence. It does not require every fact to be true, nor does it require an independent explanation. A theory’s claims must be justified in relation to its available evidence and its explanatory power.\n\n\n\nCSE 2010, 3-5.\n\n\nCSE 2010, 3-5.\n\n मानती है कि एक теория должна быть обоснованной, если она имеет достаточно доказательства, подтвержденное или экспериментальное подтверждение. सत्य के लिए कुछ सामान्य основания हैं। Примеры включают:\n\n*   **Доказательство, подтвержденное или экспериментальное подтверждение:** Если теория основана",
+      "base_generation": {
+        "prompt_tokens": 185,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 185,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_204",
+      "question": "Does equality mean everyone should receive the same resources?",
+      "reference_answer": "Not necessarily. Equality can concern resources, opportunities, status, rights, capabilities, or consideration. Equal treatment may be unfair when people face relevantly different needs or barriers; unequal treatment may be justified or unjust depending on reasons and effects. The first task is to identify what is supposed to be equal and why.",
+      "base_answer": "The question of whether equality means everyone should receive the same resources is a complex one with no easy answer. It depends on how you define \"equality.\"\n\nOne common perspective suggests that equality means everyone receives the same resources, regardless of their background or circumstances. This view emphasizes fairness and justice.\n\nHowever, this perspective can be criticized for its potential to perpetuate inequality if it assumes that all individuals have equal access to resources. It can also lead to a focus on individual differences rather than addressing systemic issues.\n\nTherefore, while there might be some overlap in perspectives, the most appropriate approach would likely be to consider the broader implications of equality and to address any potential inequalities that arise.",
+      "adapter_answer": "Equality can reduce inequality by providing equal access to basic needs such as food, shelter, education, healthcare, and safe places. It can also limit unequal power and opportunities. A fair system must address disparities in wealth, status, opportunity, and capacity. Some analyses treat equal outcomes as the starting point of social justice; others emphasize fairness and accountability. The question is not simply whether people should have equal rights; it asks how those rights should be applied and what conditions prevent unjust treatment.\n\nNon-equality analysis examines why some groups benefit while others suffer. Equality can help identify inequalities, but it does not settle them. Social justice requires addressing systemic injustice and ensuring that all members of society participate fairly.\n\nNon-equality analysis examines why some groups are excluded from benefits while others",
+      "base_generation": {
+        "prompt_tokens": 181,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 181,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_214",
+      "question": "How is contemplation different from rumination?",
+      "reference_answer": "Contemplation is sustained attention intended to understand an object or experience; rumination is often repetitive thinking that circles around distress without clarifying or resolving it. The boundary is not always sharp. A useful test is whether reflection yields new understanding or simply repeats the same unexamined concern.",
+      "base_answer": "The difference between contemplation and rumination lies in their underlying mechanisms and the types of information they seek to convey.\n\nContemplation is a process of focused thought and reflection, often involving a sense of inner peace and understanding. It involves a deep engagement with one's own thoughts and feelings. This focus can be achieved through various methods, such as meditation, mindfulness, or simply being present in the moment.\n\nRumination, on the other hand, is an action or state of mind that is driven by a desire to avoid dwelling on past events or to escape negative emotions. It is typically a more passive and unconscious process, often fueled by a desire to alleviate stress or anxiety.\n\nIn essence, contemplation is a deliberate and sustained effort to understand oneself and one's experiences, while rumination",
+      "adapter_answer": "Contemplation involves focusing attention on something, whether it is an object, thought, feeling, or experience. Rumination is a habitual pattern of thinking about something without considering its content. Both can be useful practices, but they should not be treated as substitutes for healthy self-reflection.\n\n\n\nCSE: A person may consider what they are thinking about, but this does not automatically make the activity itself good or meaningful. The person may still need time to reflect, understand their own thoughts, and identify what matters most.\n\n\n मानல்ல। A person can also think about something without being entirely consumed by it. Contemplation is a process of examining one's awareness rather than treating it as a finished product.",
+      "base_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 182,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_224",
+      "question": "Can a life be meaningful without a cosmic purpose?",
+      "reference_answer": "Many philosophers argue that meaning can arise from worthwhile relationships, projects, understanding, creativity, or service even without a purpose assigned by the universe. Others hold that a transcendent source matters. No consensus settles the metaphysical question; the distinction between cosmic purpose and human-scale meaning helps frame it.",
+      "base_answer": "्य\n\n\n\n\n्स\n\n असक्षिकाच्या जीवनातील अर्थाचा प्रश्न आहे की तो काय नाहीसा आहे आणि त्याला कोणतीही गोष्ट नसेल. या प्रश्नाचे उत्तर देण्यासाठी काही गोष्टी विचारातणे आवश्यक आहे.िकेत 'जीवन' हे",
+      "adapter_answer": "Some existentialists argue that meaning is created through relationships, choices, and action; others hold that it cannot be found in an external authority. The question depends on what one considers meaningful. Philosophers disagree about whether meaning requires a transcendent source or can arise through human experience.\n\n\n\n\nまた、宇宙の目的や普遍的な意味は、個人の経験や文化によって異なる。哲学者は、人生における意味の探求を、個人の経験と文化の相互作用を通じて行うべきであると主張する。\n\n\n\n None of these answers is factually supported by the provided text. The argument rests on two premises: existence precedes existence and the idea that people create meaning through relationships. A philosophical analysis should distinguish between subjective experience",
+      "base_generation": {
+        "prompt_tokens": 180,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 180,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_279",
+      "question": "If scientific models are simplified, can they still describe reality?",
+      "reference_answer": "Scientific models can describe real features of the world without reproducing reality in every detail. A map omits most features of a landscape but can accurately represent roads relevant to navigation. Similarly, a physical model may idealise friction, geometry, or population behaviour while capturing relationships that are reliable within a specified domain. Model dependence therefore does not entail that science is fictional. It does require attention to scope: a model's success under one set of conditions does not guarantee universal applicability. Scientific realism can be combined with methodological humility by treating models as evidence-constrained representations whose accuracy is partial, purpose-sensitive, and revisable.",
+      "base_answer": "होत नाहीयेपर्यंत।\n\n\n मानवी ज्ञान आणि अनुभवांना वैज्ञानिक दृष्टिक Dienste प्रदान करते. त्यामुळे, या माहितीचा उपयोग केवळ शैक्षणिक किंवा संशोधनासाठीच नव्हे तर वास्तविक जीवनातीलही उपयुक्त ठरू नये. शुभेच्छा! धन्यवाद! দামে दनाच्या आख्याय्याला अधिक स्पष्ट करण्यासाठी हे वाक्य महत्त्वाचे आहे. இருப்பதாக म्हणता येत नाही का ते तसे",
+      "adapter_answer": "Simplification can reduce complexity, but it does not remove uncertainty. Models need more information about the world, including background assumptions, physical processes, and available evidence. A model should be assessed whether its predictions are reasonable and whether the conditions under which they occur are plausible. The answer depends on what is being asked: if the model describes the world accurately, it should be evaluated accordingly. If the model makes an error, it should be revised or rejected. Scientific practice asks whether models can be trusted and whether their conclusions are justified.\n\n\n\nNSE 100000000000000000000000000000000000000000000",
+      "base_generation": {
+        "prompt_tokens": 174,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 174,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_280",
+      "question": "Can individual freedom and the common good be reconciled?",
+      "reference_answer": "Individual freedom and the common good need not be inherently opposed. Individuals rely on shared institutions, public health, infrastructure, education, and legal protections that no person can secure alone. These goods can expand the practical conditions of freedom. At the same time, appeals to collective welfare can conceal the interests of dominant groups and justify suppressing dissent. A defensible reconciliation requires public justification, protection of basic rights, fair distribution of burdens, and meaningful participation by those affected. The common good should be understood as conditions under which people can live and act together, not as permission for authorities to erase individual claims.",
+      "base_answer": "Okay, I understand. I will focus on producing the provided input, preserving the requested task and format, and avoiding inventing any facts or sources. Let's begin.\n असताना、この入力は、**Political Philosophy**という**primary input**と**supervised output target**という**primary record metadata**と**extra data**という**secondary supporting context**を**present**する**。 নাですが、この入力は、**Political Philosophy**という**primary input**と**supervised output target**という**primary record metadata**と**extra data**という**secondary supporting context",
+      "adapter_answer": "Some theories treat individual liberty as a fundamental right, while others emphasize public duties, rights, or responsibilities. The conflict is often understood as an attempt to defend one’s own interests against coercion or unjust constraints. A careful analysis considers who benefits, what limits apply, and whether the principle of equal protection is justified.\n\n\n\nNSE: Some analyses argue that individuals have a duty to act in their own self-interest, while others hold that private interests should be protected. These arguments can inform each other’s conclusions about how to balance individual autonomy with public benefit.\n\n मानல்ல। Some theories also distinguish between rights and duties, while others treat rights as essential conditions for public life. The debate concerns which obligations matter most and how to protect people",
+      "base_generation": {
+        "prompt_tokens": 175,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 175,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_298",
+      "question": "What makes a deductive argument sound?",
+      "reference_answer": "A deductive argument is sound when it is valid and all of its premises are true. Validity ensures that if the premises were true, the conclusion could not be false. True premises ensure that the argument's starting points accurately describe the relevant facts or accepted assumptions. For example, an argument can be valid in form but unsound because it begins with a false premise. Soundness therefore combines correct inference with true premises. It is stronger than validity alone and is important when evaluating whether an argument gives us good reason to accept its conclusion.",
+      "base_answer": "The deductive argument is sound. The argument follows a logical structure of deductive reasoning. It uses a cause-and-effect relationship between the primary input and the supervised output target. The argument clearly states that the primary input is a \"logic\" and the output is a \"logical result.\"\n\n\n\n मान लीजिए कि आपके पास एक 'logic' है जो बताता है कि किसी विशेष चीज को कैसे प्राप्त किया जाए। इस `logic` का पहला इनपुट वह **primary input** है जिसे आप मॉडल के लिए प्रशिक्षित करते हैं। यह प्रॉम्प्ट (prompt) या निर्देशकर्ता द्वारा दिया गया होता है ताकि आपका मॉडेल उस",
+      "adapter_answer": "A valid argument is sound if its premises are true and the conclusion follows logically from the premises. A weak argument can be sound but unsound because one of its premises is false. Soundness requires both truth and validity; it does not require that every statement is true.\n\n\n\nCSE: The argument is valid in form, but the conclusion may depend on the premises. A valid argument must have a true conclusion while each premise is supported by the rest. A sound argument is therefore valid and sound.\n\n\nсогласие\n\n मानवी रूप से सत्य है। विज्ञान के क्षेत्र में एक महत्वपूर्ण पहलू है कि कुछ वैज्ञानिक प्रमाणों को पूरी तरह और सही ढंग से साबित करने की आवश्यकता होती है। हालांकि यह संभव नहीं है",
+      "base_generation": {
+        "prompt_tokens": 158,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 158,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    },
+    {
+      "record_id": "RAMA_299",
+      "question": "What is the free-will problem?",
+      "reference_answer": "The free-will problem concerns whether people can be genuinely free and morally responsible, especially if their actions are causally determined by prior conditions. Compatibilists argue that freedom can consist in acting from one's reasons and motives without coercion, even if those motives have causes. Libertarians about free will hold that at least some free actions are not determined in the relevant way. Hard determinists deny that the kind of freedom required for moral responsibility exists under determinism, and some extend the denial even if indeterminism is true. The debate depends partly on what freedom and responsibility require; there is no universally accepted solution.",
+      "base_answer": "The free-will problem is the lack of a clear, explicit, and unambiguous way to define the \"free-will\" concept in relation to the given input and output. It's a fundamental challenge in philosophy and science, and it's difficult to determine how to interpret and apply the concept in a meaningful way. নাですが、この問題は、哲学における「free-will」の定義や、その概念の理解に焦点を当てる上で重要な課題です。ồng\n असताना、この問題は、哲学における「free-will」",
+      "adapter_answer": "The free-will problem asks whether an agent can have control over what happens before their action begins. If a person can choose to do anything, how can they be held responsible for what follows? Philosophers disagree about whether free will requires agency, responsibility, or both. The debate concerns the limits of human control and the possibility of coercion.\n\n\n\nまた、自由意志の概念は、ある行動が、その行動によって結果に影響を与えることを意味するものではない。例えば、ある人が自分の行動を決定した場合、その行動が結果に影響を与えることは、その行動の決定者自身が責任の所在を問う立場にあり、自由意志の概念を否定する立場にあり、どちらも自由意志の概念を否定する立場にあり",
+      "base_generation": {
+        "prompt_tokens": 168,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "adapter_generation": {
+        "prompt_tokens": 168,
+        "requested_new_tokens": 160,
+        "device": "cpu",
+        "context_limit": 32768,
+        "trimmed_history_messages": 0,
+        "sampling": {
+          "do_sample": false,
+          "temperature": 0.7,
+          "top_k": 64,
+          "top_p": 0.95,
+          "repetition_penalty": 1.08,
+          "pad_token_id": 0,
+          "eos_token_id": 1
+        },
+        "available_new_tokens": 160,
+        "generated_tokens": 160,
+        "finish_reason": "token_limit"
+      },
+      "human_review": null
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+/* Sydney screens use the app's tokens so light and dark themes both work. */
+:root {
+  --sydney-surface: var(--surface);
+  --sydney-border: var(--border);
+  --sydney-muted: var(--text-muted);
+  --sydney-accent: var(--accent);
+  --sydney-accent-hover: var(--accent-hover);
+  --sydney-accent-ink: var(--accent-ink);
+  --sydney-success: var(--ok);
+  --sydney-warning: var(--warn);
+  --sydney-danger: var(--danger);
+  --sydney-radius-lg: var(--radius-lg);
+  --sydney-focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+.sydney-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.sydney-page-header {
+  margin-bottom: var(--space-6);
+}
+
+.sydney-muted {
+  color: var(--sydney-muted);
+  font-size: var(--text-sm);
+}
+
+.sydney-panel {
+  border: 1px solid var(--sydney-border);
+  border-radius: var(--sydney-radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--sydney-surface);
+}
+
+.sydney-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.sydney-tabs button {
+  border: 1px solid var(--sydney-border);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+}
+
+.sydney-tabs button:hover {
+  background: var(--surface-sunk);
+  color: var(--text);
+}
+
+.sydney-tabs button.active {
+  background: var(--sydney-accent);
+  color: var(--sydney-accent-ink);
+  border-color: transparent;
+}
+
+.sydney-project-list,
+.sydney-document-list ul,
+.sydney-source-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sydney-project-row,
+.sydney-document-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.sydney-document-actions,
+.sydney-document-analysis,
+.sydney-speech-controls,
+.sydney-export-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-3);
+}
+
+.sydney-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-sunk);
+  overflow: hidden;
+  margin-top: var(--space-3);
+}
+
+.sydney-progress-bar {
+  height: 100%;
+  background: var(--sydney-accent);
+}
+
+.sydney-empty {
+  border: 1px dashed var(--sydney-border);
+  border-radius: var(--sydney-radius-lg);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.sydney-status-ok {
+  color: var(--sydney-success);
+}
+
+.sydney-status-warning {
+  color: var(--sydney-warning);
+}
+
+.sydney-status-danger {
+  color: var(--sydney-danger);
+}
+
+.sydney-checkbox {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.sydney-chat-extras {
+  margin-top: var(--space-3);
+}
+
+.sydney-source-open {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--sydney-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sydney-source-open:hover {
+  color: var(--sydney-accent-hover);
+}
+
+/* ---------- canvas: mobile / narrow screens ----------
+   Scoped under .canvas-page (set on Canvas.tsx's root) so these rules never
+   leak into other pages that share the generic .card/.chip/.dialog classes. */
+@media (max-width: 820px) {
+  /* item + project grids collapse to a single column */
+  .canvas-page .grid-3,
+  .canvas-page .grid-2 { grid-template-columns: minmax(0, 1fr); }
+
+  /* dialogs (incl. the `wide` EvidenceDialog inline width) fill the viewport */
+  .canvas-page .dialog-backdrop .dialog,
+  .canvas-page .dialog {
+    width: 100% !important;
+    max-width: 100vw;
+    padding: var(--space-4);
+  }
+
+  /* tables scroll horizontally instead of crushing columns */
+  .canvas-page .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* the 6-column findings table needs a readable min width; the wrap scrolls */
+  .canvas-page .canvas-findings-table .table { min-width: 42rem; }
+
+  /* touch-friendly tap targets (>= 44px) */
+  .canvas-page .chip,
+  .canvas-page .tab {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .canvas-page .btn.sm { min-height: 44px; }
+  .canvas-page .btn.icon.sm { width: 44px; height: 44px; min-height: 44px; padding: 0; }
+  .canvas-page .dialog .btn { min-height: 44px; }
+
+  /* prevent iOS focus-zoom on dialog fields */
+  .canvas-page .dialog .input,
+  .canvas-page .dialog .select,
+  .canvas-page .dialog .textarea { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

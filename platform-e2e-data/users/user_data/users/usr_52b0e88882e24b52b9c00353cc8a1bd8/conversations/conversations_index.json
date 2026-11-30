@@ -1,0 +1,68 @@
+{
+  "conversations": [
+    {
+      "id": "chat_802f84291941406eb9edc75f2d67f9c9",
+      "title": "RG-I.0-C1 private probe ZQX-991.",
+      "updatedAt": 1795836421373,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_1ec5ce7f951044da"
+    },
+    {
+      "id": "chat_3341b20ed640456f97589bb5d1d88af5",
+      "title": "RG-I.0 deep-link probe.",
+      "updatedAt": 1795836420038,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_f6a54ce618244f99"
+    },
+    {
+      "id": "chat_af5fd05a417c455fb01c6042fd664f28",
+      "title": "Tell me about Newton, his life and discoveries.",
+      "updatedAt": 1795836409274,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_eaab5ef61ff24220"
+    },
+    {
+      "id": "chat_b7b3a0661fe84b4896a7713ab04a3b97",
+      "title": "Legacy fallback probe: explain gravity briefly.",
+      "updatedAt": 1795836404849,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_862a5707e6af4572"
+    },
+    {
+      "id": "chat_83ed642f830446a3a5747e1764931c9e",
+      "title": "Tell me about Newton, his life and discoveries.",
+      "updatedAt": 1795836387884,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_0a77ac2e84c94319"
+    },
+    {
+      "id": "chat_1088244cf8144f1abc1bd856b9443e57",
+      "title": "RG-I.1-C1 list probe.",
+      "updatedAt": 1795836382522,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_58ca7bcc2a734f49"
+    },
+    {
+      "id": "chat_dcb0275cb0004100905fa51e2ef78b95",
+      "title": "Tell me about Newton, his life and discoveries.",
+      "updatedAt": 1795836381214,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_cde307ea81094da4"
+    },
+    {
+      "id": "chat_5a531877b0164094a73b99c9f1509dc0",
+      "title": "Tell me about Newton, his life and discoveries.",
+      "updatedAt": 1795836377380,
+      "message_count": 2,
+      "schema_v": 2,
+      "active_leaf_id": "msg_e95ba89e524d420a"
+    }
+  ]
+}

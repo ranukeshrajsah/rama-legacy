@@ -1,0 +1,17 @@
+Comparing 3 held-out questions on mps.
+W1108 00:55:28.376000 63585 .venv/lib/python3.15/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/236 [00:01<06:09,  1.57s/it]
+Loading weights: 100%|██████████| 236/236 [00:01<00:00, 149.74it/s]
+RFT_PROGRESS base 1/3
+RFT_PROGRESS base 2/3
+RFT_PROGRESS base 3/3
+
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/236 [00:00<01:30,  2.60it/s]
+Loading weights: 100%|██████████| 236/236 [00:00<00:00, 591.17it/s]
+RFT_PROGRESS adapter 1/3
+RFT_PROGRESS adapter 2/3
+RFT_PROGRESS adapter 3/3
+RFT_REPORT /Users/northiamran/Desktop/rama_main/experiments/rama_finetuner/evaluations/eval_20261108_005525.json
